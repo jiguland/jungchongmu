@@ -666,7 +666,7 @@ input:focus, select:focus {
 </div>
 
 <!-- 카카오톡 공유 SDK -->
-<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js" crossorigin="anonymous"></script>
+<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.8.3/kakao.min.js" crossorigin="anonymous"></script>
 <script>
 (function() {
   // ── 카카오톡 공유 설정 ──────────────────────────────────────────────
@@ -995,17 +995,17 @@ input:focus, select:focus {
   }
 
   function buildShareUrl(c) {
-    const p = new URLSearchParams({
-      ev: c.ev,
-      t: String(Math.max(0, Number(els.totalAmt.value) || 0)),
-      p: String(Math.max(1, Number(els.people.value) || 1)),
-      r: String(state.round),
-      b: c.bank,
-      a: c.acct,
-      s: String(state.stage),
-      m: c.msg
-    });
-    return `${currentPageUrl()}?${p.toString()}`;
+    const pairs = [
+      ["ev", c.ev],
+      ["t", String(Math.max(0, Number(els.totalAmt.value) || 0))],
+      ["p", String(Math.max(1, Number(els.people.value) || 1))],
+      ["r", String(state.round)],
+      ["b", c.bank],
+      ["a", c.acct],
+      ["s", String(state.stage)],
+      ["m", c.msg]
+    ];
+    return `${currentPageUrl()}?` + pairs.map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join("&");
   }
 
   function sendKakaoShare(c) {
