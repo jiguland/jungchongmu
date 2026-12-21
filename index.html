@@ -551,6 +551,63 @@ body.shared-view .shared-cta {
   cursor: pointer;
 }
 .btn-secondary:active { transform: scale(.99); }
+
+/* ── 1차·2차·3차 다중 영수증 ── */
+.r-items { display: flex; flex-direction: column; gap: 7px; margin: 2px 0; }
+.r-item { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; font-size: 13px; }
+.r-item-name { color: var(--ink); font-weight: 700; line-height: 1.3; word-break: keep-all; }
+.r-item-meta { display: block; font-size: 11px; color: var(--muted); font-weight: 600; margin-top: 1px; }
+.r-item-amt { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 800; color: var(--ink); line-height: 1.3; }
+.r-item-each { display: block; font-size: 11px; color: var(--muted); font-weight: 600; margin-top: 1px; }
+
+.item-editor { display: flex; flex-direction: column; gap: 8px; }
+.item-card {
+  background: var(--soft);
+  border: 1px solid #E7DCC2;
+  border-radius: 12px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.item-card-top { display: flex; gap: 6px; align-items: center; }
+.item-card-top input { flex: 1; background: #fff; padding: 9px 10px; font-size: 13.5px; }
+.item-del {
+  flex-shrink: 0;
+  width: 34px;
+  height: 36px;
+  border: 1px solid #E2D5B8;
+  background: #fff;
+  color: #9B5B4A;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.item-card-nums { display: grid; grid-template-columns: 1.4fr .8fr; gap: 6px; }
+.item-card-nums label { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 3px; }
+.item-card-nums input { width: 100%; background: #fff; padding: 8px 10px; font-size: 13.5px; }
+.add-item-btn {
+  margin-top: 8px;
+  width: 100%;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1.5px dashed #CBBBA0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.add-item-btn:active { background: var(--soft); }
+.items-summary {
+  margin-top: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #6B5742;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
 </style>
 </head>
 <body>
@@ -575,13 +632,15 @@ body.shared-view .shared-cta {
         <p class="ev-sub" id="cardSub">총 4명 N빵</p>
 
         <hr class="dash">
-        <div class="kv"><span>총 결제 금액</span><span id="kvTotal">128,000원</span></div>
+        <div class="r-items" id="receiptItems"></div>
+        <hr class="dash">
+        <div class="kv"><span>총 합계</span><span id="kvTotal">128,000원</span></div>
         <div class="kv"><span>나눈 인원</span><span id="kvPeople">4명</span></div>
         <div class="kv"><span>끝자리 정리</span><span id="kvRound">100원 절삭</span></div>
         <hr class="dash">
 
         <div class="total-row">
-          <span class="lbl">1인당</span>
+          <span class="lbl">1인 정산액</span>
           <span class="num" id="cardAmt">32,000원</span>
         </div>
 
@@ -646,7 +705,6 @@ body.shared-view .shared-cta {
     <button class="btn-primary" id="shareBtn" type="button">카톡으로 영수증 카드 보내기</button>
     <div class="sub-caption">※ 정총무 무료 버전 (D+3 자동 알림톡은 준비 중)</div>
     <div class="shared-cta">
-      <button class="btn-primary" id="sharedCopyBtn" type="button">계좌번호 복사하기</button>
       <a class="btn-secondary" id="makeMineBtn" href="./?tab=edit">도와줘, 정총무!</a>
     </div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -657,17 +715,13 @@ body.shared-view .shared-cta {
     <div class="card-clean">
       <div class="field">
         <label for="evName">모임명</label>
-        <input id="evName" type="text" placeholder="예: 금요일 삼겹살 1차">
+        <input id="evName" type="text" placeholder="예: 연말 송년회">
       </div>
-      <div class="row2">
-        <div class="field">
-          <label for="totalAmt">총 금액 (원)</label>
-          <input id="totalAmt" class="mono" type="number" inputmode="numeric" min="0" step="100">
-        </div>
-        <div class="field">
-          <label for="people">인원 (명)</label>
-          <input id="people" class="mono" type="number" inputmode="numeric" min="2" max="50">
-        </div>
+      <div class="field">
+        <label>정산 내역 (1차 · 2차 · 3차 추가 가능)</label>
+        <div class="item-editor" id="itemEditor"></div>
+        <button class="add-item-btn" id="addItemBtn" type="button">+ 항목 추가 (2차·3차·택시비 등)</button>
+        <div class="items-summary" id="itemsSummary"></div>
       </div>
       <div class="field">
         <label>끝자리 정리</label>
@@ -723,7 +777,7 @@ body.shared-view .shared-cta {
   // ────────────────────────────────────────────────────────────────
 
   const DEFAULTS = {
-    evName: "연말 송년회 1차",
+    evName: "연말 송년회",
     totalAmt: "128000",
     people: "4",
     round: "100",
@@ -737,8 +791,6 @@ body.shared-view .shared-cta {
   };
   const els = {
     evName: document.getElementById("evName"),
-    totalAmt: document.getElementById("totalAmt"),
-    people: document.getElementById("people"),
     bank: document.getElementById("bank"),
     acct: document.getElementById("acct"),
     targetName: document.getElementById("targetName"),
@@ -746,6 +798,10 @@ body.shared-view .shared-cta {
     cardStamp: document.getElementById("cardStamp"),
     cardTitle: document.getElementById("cardTitle"),
     cardSub: document.getElementById("cardSub"),
+    receiptItems: document.getElementById("receiptItems"),
+    itemEditor: document.getElementById("itemEditor"),
+    itemsSummary: document.getElementById("itemsSummary"),
+    addItemBtn: document.getElementById("addItemBtn"),
     kvTotal: document.getElementById("kvTotal"),
     kvPeople: document.getElementById("kvPeople"),
     kvRound: document.getElementById("kvRound"),
@@ -804,27 +860,79 @@ body.shared-view .shared-cta {
     try { localStorage.setItem("jb_" + k, String(v)); } catch (e) {}
   }
 
+  function normalizeItems(raw) {
+    if (!Array.isArray(raw) || raw.length === 0) return null;
+    const cleaned = raw.map((it, idx) => {
+      if (Array.isArray(it)) {
+        return {
+          name: String(it[0] || `${idx + 1}차`).trim() || `${idx + 1}차`,
+          amt: Math.max(0, Number(it[1]) || 0),
+          ppl: Math.max(1, Number(it[2]) || 1)
+        };
+      }
+      return {
+        name: String((it && it.name) || `${idx + 1}차`).trim() || `${idx + 1}차`,
+        amt: Math.max(0, Number(it && it.amt) || 0),
+        ppl: Math.max(1, Number(it && it.ppl) || 1)
+      };
+    });
+    return cleaned.length ? cleaned : null;
+  }
+
+  function loadInitialItems() {
+    if (isSharedView) {
+      if (packedData && Array.isArray(packedData.items)) {
+        const fromPacked = normalizeItems(packedData.items);
+        if (fromPacked) return fromPacked;
+      }
+      const legacyT = Math.max(0, Number(getVal("totalAmt")) || 0);
+      const legacyP = Math.max(1, Number(getVal("people")) || 1);
+      return [{ name: "1차", amt: legacyT, ppl: legacyP }];
+    }
+    try {
+      const saved = localStorage.getItem("jb_items");
+      if (saved) {
+        const parsed = normalizeItems(JSON.parse(saved));
+        if (parsed) return parsed;
+      }
+    } catch (e) {}
+    return [{ name: "1차", amt: Math.max(0, Number(getVal("totalAmt")) || 0), ppl: Math.max(1, Number(getVal("people")) || 1) }];
+  }
+
   const state = {
     round: getVal("round"),
     stage: getVal("stage"),
     tone: getVal("tone"),
-    nudgeOn: isSharedView ? "0" : getVal("nudgeOn")
+    nudgeOn: isSharedView ? "0" : getVal("nudgeOn"),
+    items: loadInitialItems()
   };
-  ["evName","totalAmt","people","bank","acct","targetName","targetPhone"].forEach(k => {
+  function saveItems() {
+    if (isSharedView) return;
+    try { localStorage.setItem("jb_items", JSON.stringify(state.items)); } catch (e) {}
+  }
+  ["evName","bank","acct","targetName","targetPhone"].forEach(k => {
     els[k].value = getVal(k);
   });
   const sharedMsg = isSharedView ? ((packedData && packedData.m !== undefined) ? String(packedData.m) : urlParams.get("m")) : null;
 
   function fmt(n) { return Number(n || 0).toLocaleString("ko-KR") + "원"; }
-  function calcPer() {
-    const total = Math.max(0, Number(els.totalAmt.value) || 0);
-    const ppl = Math.max(1, Number(els.people.value) || 1);
-    const raw = total / ppl;
+  function applyRound(raw) {
     const r = Number(state.round);
     if (r === 100) return Math.floor(raw / 100) * 100;
     if (r === 1000) return Math.ceil(raw / 1000) * 1000;
     return Math.round(raw);
   }
+  function calcTotals() {
+    const total = state.items.reduce((s, it) => s + Math.max(0, Number(it.amt) || 0), 0);
+    const perRaw = state.items.reduce((s, it) => {
+      const p = Math.max(1, Number(it.ppl) || 1);
+      return s + (Math.max(0, Number(it.amt) || 0) / p);
+    }, 0);
+    const per = applyRound(perRaw);
+    const maxPpl = state.items.reduce((m, it) => Math.max(m, Math.max(1, Number(it.ppl) || 1)), 1);
+    return { total, per, maxPpl };
+  }
+  function calcPer() { return calcTotals().per; }
 
   const MSGS = {
     "1": {
@@ -871,10 +979,36 @@ body.shared-view .shared-cta {
     el.style.height = Math.max(92, el.scrollHeight) + "px";
   }
 
+  function renderItemEditor() {
+    if (!els.itemEditor) return;
+    els.itemEditor.innerHTML = "";
+    state.items.forEach((it, idx) => {
+      const card = document.createElement("div");
+      card.className = "item-card";
+      card.innerHTML = `
+        <div class="item-card-top">
+          <input type="text" data-idx="${idx}" data-field="name" placeholder="예: ${idx + 1}차 고깃집">
+          ${state.items.length > 1 ? `<button class="item-del" type="button" data-del="${idx}" aria-label="항목 삭제">✕</button>` : ""}
+        </div>
+        <div class="item-card-nums">
+          <div>
+            <label>금액 (원)</label>
+            <input class="mono" type="number" inputmode="numeric" min="0" step="100" data-idx="${idx}" data-field="amt">
+          </div>
+          <div>
+            <label>인원 (명)</label>
+            <input class="mono" type="number" inputmode="numeric" min="1" max="50" data-idx="${idx}" data-field="ppl">
+          </div>
+        </div>`;
+      card.querySelector('[data-field="name"]').value = it.name;
+      card.querySelector('[data-field="amt"]').value = it.amt;
+      card.querySelector('[data-field="ppl"]').value = it.ppl;
+      els.itemEditor.appendChild(card);
+    });
+  }
+
   function render() {
-    const total = Math.max(0, Number(els.totalAmt.value) || 0);
-    const ppl = Math.max(1, Number(els.people.value) || 1);
-    const per = calcPer();
+    const { total, per, maxPpl } = calcTotals();
     const ev = els.evName.value.trim() || "모임 정산";
     const bank = els.bank.value;
     const acct = els.acct.value.trim() || "계좌번호 입력 전";
@@ -885,15 +1019,53 @@ body.shared-view .shared-cta {
     els.cardStamp.textContent = stampLbl;
     els.cardStamp.classList.toggle("s3", state.stage === "3");
     els.cardTitle.textContent = ev;
-    els.cardSub.textContent = `총 ${ppl}명 N빵`;
+    els.cardSub.textContent = state.items.length > 1
+      ? `총 ${state.items.length}건 · 최대 ${maxPpl}명 정산`
+      : `총 ${maxPpl}명 N빵`;
+
+    if (els.receiptItems) {
+      els.receiptItems.innerHTML = "";
+      state.items.forEach((it, idx) => {
+        const p = Math.max(1, Number(it.ppl) || 1);
+        const a = Math.max(0, Number(it.amt) || 0);
+        const each = applyRound(a / p);
+        const row = document.createElement("div");
+        row.className = "r-item";
+        const left = document.createElement("div");
+        const nm = document.createElement("span");
+        nm.className = "r-item-name";
+        nm.textContent = it.name || `${idx + 1}차`;
+        const meta = document.createElement("span");
+        meta.className = "r-item-meta";
+        meta.textContent = `${p}명 나눔`;
+        left.appendChild(nm);
+        left.appendChild(meta);
+        const right = document.createElement("div");
+        right.className = "r-item-amt";
+        right.textContent = fmt(a);
+        const ea = document.createElement("span");
+        ea.className = "r-item-each";
+        ea.textContent = `각 ${fmt(each)}`;
+        right.appendChild(ea);
+        row.appendChild(left);
+        row.appendChild(right);
+        els.receiptItems.appendChild(row);
+      });
+    }
+
     els.kvTotal.textContent = fmt(total);
-    els.kvPeople.textContent = `${ppl}명`;
+    els.kvPeople.textContent = state.items.length > 1
+      ? `항목별 인원 적용`
+      : `${maxPpl}명`;
     els.kvRound.textContent = roundLbl;
     els.cardAmt.textContent = amtStr;
+    if (els.itemsSummary) {
+      els.itemsSummary.textContent = `합계 ${fmt(total)} · 1인 정산액 ${amtStr}`;
+    }
 
-    const custom = getCustom();
+    const custom = isSharedView ? null : getCustom();
     const hasCustom = custom !== null;
-    const nextText = (sharedMsg && !hasCustom)
+    const nextText = (isSharedView && sharedMsg !== null)
       ? sharedMsg
       : hasCustom
         ? custom
@@ -918,6 +1090,42 @@ body.shared-view .shared-cta {
     els.nudgeMsg.textContent = `[D+3 알림톡 미리보기]\n${nm}님, ${ev} 정산금 ${amtStr} 확인 요청이 도착했어요.\n입금 계좌: ${bank} ${acct}`;
   }
 
+  if (els.itemEditor) {
+    els.itemEditor.addEventListener("input", e => {
+      const inp = e.target;
+      const idx = Number(inp.dataset.idx);
+      const field = inp.dataset.field;
+      if (Number.isNaN(idx) || !field || !state.items[idx]) return;
+      if (field === "name") state.items[idx].name = inp.value;
+      else if (field === "amt") state.items[idx].amt = Math.max(0, Number(inp.value) || 0);
+      else if (field === "ppl") state.items[idx].ppl = Math.max(1, Number(inp.value) || 1);
+      saveItems();
+      render();
+    });
+    els.itemEditor.addEventListener("click", e => {
+      const del = e.target.closest("[data-del]");
+      if (!del) return;
+      const idx = Number(del.dataset.del);
+      if (state.items.length <= 1) return;
+      state.items.splice(idx, 1);
+      saveItems();
+      renderItemEditor();
+      render();
+    });
+  }
+  if (els.addItemBtn) {
+    els.addItemBtn.addEventListener("click", () => {
+      const nextNum = state.items.length + 1;
+      const lastPpl = state.items.length ? Math.max(1, Number(state.items[state.items.length - 1].ppl) || 4) : 4;
+      state.items.push({ name: `${nextNum}차`, amt: 0, ppl: lastPpl });
+      saveItems();
+      renderItemEditor();
+      render();
+      const inputs = els.itemEditor.querySelectorAll('[data-field="name"]');
+      if (inputs.length) inputs[inputs.length - 1].focus();
+    });
+  }
+
   els.cardMsg.addEventListener("input", () => {
     setCustom(els.cardMsg.value);
     autoGrow(els.cardMsg);
@@ -934,7 +1142,7 @@ body.shared-view .shared-cta {
     els.resetMsgBtn.classList.remove("show");
   });
 
-  ["evName","totalAmt","people","bank","acct","targetName","targetPhone"].forEach(k => {
+  ["evName","bank","acct","targetName","targetPhone"].forEach(k => {
     els[k].addEventListener("input", () => { setVal(k, els[k].value); render(); });
     els[k].addEventListener("change", () => { setVal(k, els[k].value); render(); });
   });
@@ -1063,10 +1271,17 @@ body.shared-view .shared-cta {
   }
 
   function buildShareUrl(c) {
+    const { total, maxPpl } = calcTotals();
+    const packedItems = state.items.map((it, idx) => [
+      (it.name || `${idx + 1}차`).trim(),
+      Math.max(0, Number(it.amt) || 0),
+      Math.max(1, Number(it.ppl) || 1)
+    ]);
     const code = encodeShareData({
       ev: c.ev,
-      t: String(Math.max(0, Number(els.totalAmt.value) || 0)),
-      p: String(Math.max(1, Number(els.people.value) || 1)),
+      t: String(total),
+      p: String(maxPpl),
+      items: packedItems,
       r: String(state.round),
       b: c.bank,
       a: c.acct,
@@ -1133,13 +1348,6 @@ body.shared-view .shared-cta {
   document.getElementById("closeModalBtn").addEventListener("click", () => modal.classList.remove("show"));
   modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("show"); });
 
-  const sharedCopyBtn = document.getElementById("sharedCopyBtn");
-  if (sharedCopyBtn) {
-    sharedCopyBtn.addEventListener("click", () => {
-      document.getElementById("copyAcctBtn").click();
-    });
-  }
-
   initKakaoIfReady();
   if (isSharedView) {
     document.body.classList.add("shared-view");
@@ -1147,6 +1355,7 @@ body.shared-view .shared-cta {
     const makeMine = document.getElementById("makeMineBtn");
     if (makeMine) makeMine.href = currentPageUrl() + "?tab=edit";
   }
+  renderItemEditor();
   render();
   if (!isSharedView && urlParams.get("tab") === "edit") {
     showTab("edit");
