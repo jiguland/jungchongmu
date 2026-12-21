@@ -715,13 +715,36 @@ input:focus, select:focus {
     toast: document.getElementById("toast")
   };
 
+  function encodeShareData(obj) {
+    try {
+      const json = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(json);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+    } catch (e) { return ""; }
+  }
+  function decodeShareData(str) {
+    try {
+      const b64 = str.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((str.length + 3) % 4);
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return JSON.parse(new TextDecoder().decode(bytes));
+    } catch (e) { return null; }
+  }
+
   const urlParams = new URLSearchParams(location.search);
-  const isSharedView = urlParams.has("ev") || urlParams.has("a");
+  const packedData = urlParams.has("d") ? decodeShareData(urlParams.get("d")) : null;
+  const isSharedView = !!packedData || urlParams.has("ev") || urlParams.has("a");
 
   function getVal(k) {
     if (isSharedView) {
       const map = { evName: "ev", totalAmt: "t", people: "p", round: "r", bank: "b", acct: "a", stage: "s" };
       const pk = map[k];
+      if (packedData && pk && packedData[pk] !== undefined && packedData[pk] !== "") {
+        return String(packedData[pk]);
+      }
       if (pk && urlParams.get(pk) !== null && urlParams.get(pk) !== "") {
         return urlParams.get(pk);
       }
@@ -745,7 +768,7 @@ input:focus, select:focus {
   ["evName","totalAmt","people","bank","acct","targetName","targetPhone"].forEach(k => {
     els[k].value = getVal(k);
   });
-  const sharedMsg = isSharedView ? urlParams.get("m") : null;
+  const sharedMsg = isSharedView ? ((packedData && packedData.m !== undefined) ? String(packedData.m) : urlParams.get("m")) : null;
 
   function fmt(n) { return Number(n || 0).toLocaleString("ko-KR") + "원"; }
   function calcPer() {
@@ -995,17 +1018,17 @@ input:focus, select:focus {
   }
 
   function buildShareUrl(c) {
-    const pairs = [
-      ["ev", c.ev],
-      ["t", String(Math.max(0, Number(els.totalAmt.value) || 0))],
-      ["p", String(Math.max(1, Number(els.people.value) || 1))],
-      ["r", String(state.round)],
-      ["b", c.bank],
-      ["a", c.acct],
-      ["s", String(state.stage)],
-      ["m", c.msg]
-    ];
-    return `${currentPageUrl()}?` + pairs.map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join("&");
+    const code = encodeShareData({
+      ev: c.ev,
+      t: String(Math.max(0, Number(els.totalAmt.value) || 0)),
+      p: String(Math.max(1, Number(els.people.value) || 1)),
+      r: String(state.round),
+      b: c.bank,
+      a: c.acct,
+      s: String(state.stage),
+      m: c.msg
+    });
+    return code ? `${currentPageUrl()}?d=${code}` : currentPageUrl();
   }
 
   function sendKakaoShare(c) {
