@@ -1033,7 +1033,7 @@ input:focus, select:focus {
 
   function sendKakaoShare(c) {
     if (!initKakaoIfReady()) throw new Error("Kakao SDK init failed");
-    const homeUrl = currentPageUrl();
+    const homeUrl = currentPageUrl() + "?tab=edit";
     const billUrl = buildShareUrl(c);
     const description = c.desc.length > 100 ? c.desc.slice(0, 99) + "…" : c.desc;
     window.Kakao.Share.sendDefault({
@@ -1091,6 +1091,9 @@ input:focus, select:focus {
 
   initKakaoIfReady();
   render();
+  if (!isSharedView && urlParams.get("tab") === "edit") {
+    showTab("edit");
+  }
 })();
 </script>
 </body>
