@@ -673,7 +673,7 @@ input:focus, select:focus {
   // 1) https://developers.kakao.com > 내 애플리케이션 > JavaScript 키를 아래에 붙여넣으세요.
   // 2) [플랫폼 > Web] 사이트 도메인에 배포 주소(예: https://아이디.github.io)를 등록하세요.
   // 3) 키가 비어 있거나 SDK를 못 불러오면 OS 공유 시트 → 클립보드 복사 순으로 자동 동작합니다.
-  const KAKAO_JS_KEY = "";
+  const KAKAO_JS_KEY = "9a2d9bdc76e230a2d868c54d8b20063d";
   const OG_IMAGE_PATH = "./og.png"; // 배포 후 절대 URL 기준 이미지로 자동 변환됨
   // ────────────────────────────────────────────────────────────────
 
@@ -960,10 +960,19 @@ input:focus, select:focus {
     return { ev, bank, acct, amtStr, msg, title, text, desc };
   }
 
-  function sendKakaoShare(c) {
-    if (typeof window.Kakao.isInitialized !== "function" || !window.Kakao.isInitialized()) {
+  function initKakaoIfReady() {
+    if (!canUseKakaoShare()) return false;
+    try {
+      if (typeof window.Kakao.isInitialized === "function" && window.Kakao.isInitialized()) return true;
       window.Kakao.init(KAKAO_JS_KEY);
+      return typeof window.Kakao.isInitialized === "function" && window.Kakao.isInitialized();
+    } catch (e) {
+      return false;
     }
+  }
+
+  function sendKakaoShare(c) {
+    if (!initKakaoIfReady()) throw new Error("Kakao SDK init failed");
     const url = currentPageUrl();
     const description = c.desc.length > 100 ? c.desc.slice(0, 99) + "…" : c.desc;
     window.Kakao.Share.sendDefault({
@@ -1018,6 +1027,7 @@ input:focus, select:focus {
   document.getElementById("closeModalBtn").addEventListener("click", () => modal.classList.remove("show"));
   modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("show"); });
 
+  initKakaoIfReady();
   render();
 })();
 </script>
