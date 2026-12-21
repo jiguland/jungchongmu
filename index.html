@@ -950,10 +950,10 @@ body.shared-view .shared-cta {
   <div class="ig-modal-box">
     <h3>인스타 앱에서는 카톡 카드 열기가 막혀 있어요</h3>
     <p id="igModalText">크롬으로 열면 카톡 카드를 바로 보낼 수 있어요.
-아니면 멘트와 영수증 링크를 복사해 카톡에 붙여넣어 보내세요.</p>
+아니면 멘트와 정산 내역을 복사해 카톡에 붙여넣어 보내세요.</p>
     <div class="ig-modal-actions">
       <a class="btn-primary" id="igModalChromeBtn" href="#">크롬으로 열고 카톡 보내기</a>
-      <button class="btn-ghost" id="igModalCopyBtn" type="button">멘트·영수증 링크 복사하기</button>
+      <button class="btn-ghost" id="igModalCopyBtn" type="button">멘트·정산 내역 복사하기</button>
     </div>
     <button class="ig-modal-retry" id="igModalRetryBtn" type="button">그래도 여기서 카톡 시도하기</button>
   </div>
@@ -1544,6 +1544,33 @@ body.shared-view .shared-cta {
     return code ? `${currentPageUrl()}?d=${code}` : currentPageUrl();
   }
 
+  // 인스타 인앱 모달의 복사용 텍스트: ?d= 링크 없이 사람이 읽기 좋은 정산 내역만 담는다.
+  function buildCopyText(c) {
+    const { ev, msg } = c;
+    const { total, per } = calcTotals();
+    const evName = (ev || "모임 정산").trim();
+    const acctLine = c.acctLine || formatAccountLine(c.bank, c.acct);
+    const items = (state.items || []).map((it, idx) => {
+      const name = String(it.name || "").trim() || `${idx + 1}차`;
+      const amt = Math.max(0, Number(it.amt) || 0);
+      const ppl = Math.max(1, Number(it.ppl) || 1);
+      return { name, amt, ppl, each: applyRound(amt / ppl) };
+    });
+    const lines = [];
+    if (msg) lines.push(msg);
+    if (items.length) {
+      lines.push("");
+      lines.push(`[${evName} 정산 내역]`);
+      items.forEach(it => {
+        lines.push(`· ${it.name} ${it.amt.toLocaleString("ko-KR")}원 (${it.ppl}명 · 각 ${it.each.toLocaleString("ko-KR")}원)`);
+      });
+      lines.push(`총 합계 ${total.toLocaleString("ko-KR")}원 / 1인 정산액 ${per.toLocaleString("ko-KR")}원`);
+    }
+    lines.push("");
+    lines.push(acctLine);
+    return lines.join("\n");
+  }
+
   function sendKakaoShare(c) {
     if (!initKakaoIfReady()) throw new Error("Kakao SDK init failed");
     const homeUrl = currentPageUrl() + "?tab=edit";
@@ -1612,7 +1639,7 @@ body.shared-view .shared-cta {
       igModalCopy.classList.add("btn-primary");
       if (isIOS) {
         bannerIos.hidden = false;
-        igModalText.textContent = "우측 상단 ⋯에서 외부 브라우저로 열면 카톡 카드를 바로 보낼 수 있어요.\n아니면 멘트와 영수증 링크를 복사해 카톡에 붙여넣어 보내세요.";
+        igModalText.textContent = "우측 상단 ⋯에서 외부 브라우저로 열면 카톡 카드를 바로 보낼 수 있어요.\n아니면 멘트와 정산 내역을 복사해 카톡에 붙여넣어 보내세요.";
       } else {
         bannerChrome.hidden = true;
       }
@@ -1622,7 +1649,7 @@ body.shared-view .shared-cta {
 
     igModalCopy.addEventListener("click", async () => {
       const c = metaShareContent || getShareContent();
-      const payload = c.text + "\n" + buildShareUrl(c);
+      const payload = buildCopyText(c);
       const ok = await copyToClipboard(payload);
       if (ok) {
         closeMetaShareModal();
