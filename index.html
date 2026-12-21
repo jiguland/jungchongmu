@@ -937,15 +937,21 @@ input:focus, select:focus {
   function absoluteUrl(path) {
     try { return new URL(path, location.href).href; } catch (e) { return path; }
   }
+  // SDK 2.x는 init()를 호출해야 Share 같은 모듈이 window.Kakao에 붙습니다.
   function hasKakaoSdk() {
     return typeof window.Kakao !== "undefined" &&
-           window.Kakao.Share &&
-           typeof window.Kakao.Share.sendDefault === "function";
+           typeof window.Kakao.init === "function" &&
+           typeof window.Kakao.isInitialized === "function";
   }
   function canUseKakaoShare() {
     return KAKAO_JS_KEY.trim().length > 0 &&
            /^https?:$/.test(location.protocol) &&
            hasKakaoSdk();
+  }
+  function isKakaoReady() {
+    return hasKakaoSdk() && window.Kakao.isInitialized() &&
+           window.Kakao.Share &&
+           typeof window.Kakao.Share.sendDefault === "function";
   }
 
   function getShareContent() {
@@ -963,9 +969,8 @@ input:focus, select:focus {
   function initKakaoIfReady() {
     if (!canUseKakaoShare()) return false;
     try {
-      if (typeof window.Kakao.isInitialized === "function" && window.Kakao.isInitialized()) return true;
-      window.Kakao.init(KAKAO_JS_KEY);
-      return typeof window.Kakao.isInitialized === "function" && window.Kakao.isInitialized();
+      if (!window.Kakao.isInitialized()) window.Kakao.init(KAKAO_JS_KEY);
+      return isKakaoReady();
     } catch (e) {
       return false;
     }
