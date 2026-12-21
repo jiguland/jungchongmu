@@ -555,8 +555,9 @@ body.shared-view .shared-cta {
 /* ── 1차·2차·3차 다중 영수증 ── */
 .r-items { display: flex; flex-direction: column; gap: 7px; margin: 2px 0; }
 .r-item { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; font-size: 13px; }
-.r-item-name { color: var(--ink); font-weight: 700; line-height: 1.3; word-break: keep-all; }
-.r-item-meta { display: block; font-size: 11px; color: var(--muted); font-weight: 600; margin-top: 1px; }
+.r-item-left { display: flex; flex-direction: column; align-items: flex-start; text-align: left; min-width: 0; }
+.r-item-name { color: var(--ink); font-weight: 700; line-height: 1.3; word-break: keep-all; text-align: left; align-self: flex-start; }
+.r-item-meta { display: block; font-size: 11px; color: var(--muted); font-weight: 600; margin-top: 1px; text-align: left; align-self: flex-start; }
 .r-item-amt { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 800; color: var(--ink); line-height: 1.3; }
 .r-item-each { display: block; font-size: 11px; color: var(--muted); font-weight: 600; margin-top: 1px; }
 
@@ -656,10 +657,134 @@ body.shared-view .shared-cta {
 @media (prefers-color-scheme: dark) {
   .aff-card { border-color: var(--line); }
 }
+
+/* ── 인스타·메타 인앱 브라우저 안내 배너 (기본 숨김 · 해당 UA에서만 표시) ── */
+.ig-banner {
+  display: none;
+  align-items: center;
+  gap: 9px;
+  background: var(--accent);
+  color: #2B2118;
+  border: 1.5px solid #2B2118;
+  border-radius: 16px;
+  padding: 9px 10px 9px 13px;
+  margin: 0 0 12px;
+  box-shadow: 0 6px 16px rgba(43,33,24,.12);
+}
+.ig-banner.show { display: flex; }
+.ig-banner-msg {
+  flex: 1;
+  min-width: 0;
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.35;
+  word-break: keep-all;
+  color: #2B2118;
+}
+.ig-banner-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 10px;
+  background: #2B2118;
+  color: #FFE169;
+  font-size: 12.5px;
+  font-weight: 900;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.ig-banner-btn:active { transform: scale(.97); }
+.ig-banner-ios {
+  flex-shrink: 0;
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: #2B2118;
+  text-align: right;
+  word-break: keep-all;
+}
+.ig-banner-x {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(43,33,24,.10);
+  color: #2B2118;
+  font-size: 17px;
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+.ig-banner [hidden], .ig-modal-box [hidden] { display: none !important; }
+
+/* ── 인스타 인앱 브라우저 전용 공유 안내 모달 ── */
+.ig-modal-box {
+  width: 100%;
+  max-width: 350px;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 24px;
+  padding: 24px 20px 14px;
+  text-align: center;
+  box-shadow: 0 22px 48px rgba(0,0,0,.3);
+}
+.ig-modal-box h3 { margin: 0 0 8px; font-size: 18px; font-weight: 900; line-height: 1.35; word-break: keep-all; }
+.ig-modal-box p { margin: 0 0 18px; font-size: 13.5px; color: var(--muted); line-height: 1.55; white-space: pre-line; word-break: keep-all; }
+.ig-modal-actions { display: flex; flex-direction: column; gap: 9px; }
+.ig-modal-actions .btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  font-size: 15.5px;
+  text-decoration: none;
+}
+.ig-modal-actions .btn-ghost {
+  width: 100%;
+  min-height: 48px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.ig-modal-actions .btn-ghost:active { transform: scale(.99); }
+.ig-modal-retry {
+  margin-top: 6px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+  padding: 8px 6px;
+}
 </style>
 </head>
 <body>
 <div class="wrap">
+  <!-- 인스타·메타 인앱 브라우저에서만 JS로 표시 -->
+  <div class="ig-banner" id="igBanner" role="status">
+    <div class="ig-banner-msg">인스타 안에서는 카톡 카드가 막힐 수 있어요</div>
+    <a class="ig-banner-btn" id="igBannerChromeBtn" href="#" hidden>크롬으로 열기</a>
+    <span class="ig-banner-ios" id="igBannerIosHint" hidden>우측 상단 ⋯ → 외부 브라우저로 열기</span>
+    <button class="ig-banner-x" id="igBannerClose" type="button" aria-label="안내 닫기">×</button>
+  </div>
+
   <header class="header">
     <img class="logo-img" src="./logo.png" alt="정총무">
     <div class="top-pill">무료 버전</div>
@@ -820,6 +945,20 @@ body.shared-view .shared-cta {
   </div>
 </div>
 
+<!-- 인스타·메타 인앱 브라우저 전용 공유 안내 모달 -->
+<div class="modal-bg" id="igModal">
+  <div class="ig-modal-box">
+    <h3>인스타 앱에서는 카톡 카드 열기가 막혀 있어요</h3>
+    <p id="igModalText">크롬으로 열면 카톡 카드를 바로 보낼 수 있어요.
+아니면 멘트와 영수증 링크를 복사해 카톡에 붙여넣어 보내세요.</p>
+    <div class="ig-modal-actions">
+      <a class="btn-primary" id="igModalChromeBtn" href="#">크롬으로 열고 카톡 보내기</a>
+      <button class="btn-ghost" id="igModalCopyBtn" type="button">멘트·영수증 링크 복사하기</button>
+    </div>
+    <button class="ig-modal-retry" id="igModalRetryBtn" type="button">그래도 여기서 카톡 시도하기</button>
+  </div>
+</div>
+
 <!-- 카카오톡 공유 SDK -->
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.8.3/kakao.min.js" crossorigin="anonymous"></script>
 <script>
@@ -972,6 +1111,21 @@ body.shared-view .shared-cta {
   const sharedMsg = isSharedView ? ((packedData && packedData.m !== undefined) ? String(packedData.m) : urlParams.get("m")) : null;
 
   function fmt(n) { return Number(n || 0).toLocaleString("ko-KR") + "원"; }
+  // 입력창 표시용: 숫자만 남기고 천원 단위 콤마를 붙임 (빈 값은 빈 값 유지)
+  function fmtAmtInput(n) {
+    const digits = String(n == null ? "" : n).replace(/[^\d]/g, "").replace(/^0+(?=\d)/, "");
+    return digits === "" ? "" : Number(digits).toLocaleString("ko-KR");
+  }
+  // 계좌 표시 문자열: 계좌란에 은행명이 이미 들어 있으면 은행명을 두 번 붙이지 않음
+  function formatAccountLine(bank, acct) {
+    const b = String(bank || "").trim();
+    let a = String(acct || "").trim().replace(/\s+/g, " ");
+    if (!a) return b ? `${b} 계좌번호 입력 전` : "계좌번호 입력 전";
+    if (b && a.includes(b)) {
+      a = a.split(" ").map(t => t.replace(b, "")).filter(Boolean).join(" ").trim();
+    }
+    return a ? `${b} ${a}`.trim() : b;
+  }
   function applyRound(raw) {
     const r = Number(state.round);
     if (r === 100) return Math.floor(raw / 100) * 100;
@@ -1049,7 +1203,7 @@ body.shared-view .shared-cta {
         <div class="item-card-nums">
           <div>
             <label>금액 (원)</label>
-            <input class="mono" type="number" inputmode="numeric" min="0" step="100" data-idx="${idx}" data-field="amt">
+            <input class="mono" type="text" inputmode="numeric" pattern="[0-9,]*" autocomplete="off" data-idx="${idx}" data-field="amt">
           </div>
           <div>
             <label>인원 (명)</label>
@@ -1057,7 +1211,7 @@ body.shared-view .shared-cta {
           </div>
         </div>`;
       card.querySelector('[data-field="name"]').value = it.name;
-      card.querySelector('[data-field="amt"]').value = it.amt;
+      card.querySelector('[data-field="amt"]').value = fmtAmtInput(it.amt);
       card.querySelector('[data-field="ppl"]').value = it.ppl;
       els.itemEditor.appendChild(card);
     });
@@ -1067,7 +1221,7 @@ body.shared-view .shared-cta {
     const { total, per, maxPpl } = calcTotals();
     const ev = els.evName.value.trim() || "모임 정산";
     const bank = els.bank.value;
-    const acct = els.acct.value.trim() || "계좌번호 입력 전";
+    const acctLine = formatAccountLine(bank, els.acct.value.trim());
     const amtStr = fmt(per);
     const roundLbl = state.round === "100" ? "100원 절삭" : state.round === "1000" ? "1,000원 올림" : "1원 단위";
     const stampLbl = state.stage === "1" ? "RECEIPT · 1차 요청" : state.stage === "2" ? "RECEIPT · 2차 리마인드" : "RECEIPT · 3차 최후통첩";
@@ -1088,6 +1242,7 @@ body.shared-view .shared-cta {
         const row = document.createElement("div");
         row.className = "r-item";
         const left = document.createElement("div");
+        left.className = "r-item-left";
         const nm = document.createElement("span");
         nm.className = "r-item-name";
         nm.textContent = it.name || `${idx + 1}차`;
@@ -1133,7 +1288,7 @@ body.shared-view .shared-cta {
     els.msgHint.textContent = hasCustom ? "직접 수정한 멘트 · 자동 저장됨" : "말풍선 눌러서 멘트 직접 수정 가능";
     els.resetMsgBtn.classList.toggle("show", hasCustom);
 
-    els.cardAcct.textContent = `${bank} ${acct}`;
+    els.cardAcct.textContent = acctLine;
 
     document.querySelectorAll("[data-stage]").forEach(b => b.classList.toggle("active", b.dataset.stage === state.stage));
     document.querySelectorAll("[data-tone]").forEach(b => b.classList.toggle("active", b.dataset.tone === state.tone));
@@ -1143,7 +1298,7 @@ body.shared-view .shared-cta {
     els.nudgeSwitch.classList.toggle("on", on);
     els.nudgeArea.classList.toggle("show", on);
     const nm = els.targetName.value.trim() || "친구";
-    els.nudgeMsg.textContent = `[D+3 알림톡 미리보기]\n${nm}님, ${ev} 정산금 ${amtStr} 확인 요청이 도착했어요.\n입금 계좌: ${bank} ${acct}`;
+    els.nudgeMsg.textContent = `[D+3 알림톡 미리보기]\n${nm}님, ${ev} 정산금 ${amtStr} 확인 요청이 도착했어요.\n입금 계좌: ${acctLine}`;
   }
 
   if (els.itemEditor) {
@@ -1153,7 +1308,29 @@ body.shared-view .shared-cta {
       const field = inp.dataset.field;
       if (Number.isNaN(idx) || !field || !state.items[idx]) return;
       if (field === "name") state.items[idx].name = inp.value;
-      else if (field === "amt") state.items[idx].amt = Math.max(0, Number(inp.value) || 0);
+      else if (field === "amt") {
+        const raw = inp.value;
+        const hasCaret = document.activeElement === inp;
+        const selStart = (hasCaret && inp.selectionStart != null) ? inp.selectionStart : raw.length;
+        const digitsBefore = raw.slice(0, selStart).replace(/[^\d]/g, "").length;
+        const digits = raw.replace(/[^\d]/g, "").replace(/^0+(?=\d)/, "");
+        state.items[idx].amt = digits === "" ? 0 : Math.max(0, Number(digits) || 0);
+        const formatted = digits === "" ? "" : Number(digits).toLocaleString("ko-KR");
+        if (formatted !== raw) {
+          inp.value = formatted;
+          if (hasCaret) {
+            let pos = 0, seen = 0;
+            while (pos < formatted.length && seen < digitsBefore) {
+              if (/\d/.test(formatted[pos])) seen++;
+              pos++;
+            }
+            try { inp.setSelectionRange(pos, pos); } catch (err) {}
+          }
+        }
+        saveItems();
+        render();
+        return;
+      }
       else if (field === "ppl") state.items[idx].ppl = Math.max(1, Number(inp.value) || 1);
       saveItems();
       render();
@@ -1262,7 +1439,8 @@ body.shared-view .shared-cta {
 
   // ── 계좌 복사 ─────────────────────────────────────────────────────
   document.getElementById("copyAcctBtn").addEventListener("click", async () => {
-    const text = `${els.bank.value} ${els.acct.value.trim()}`.trim();
+    const acctRaw = els.acct.value.trim();
+    const text = acctRaw ? formatAccountLine(els.bank.value, acctRaw) : els.bank.value.trim();
     const ok = await copyToClipboard(text);
     if (ok) {
       flashToast("계좌번호가 복사됐어요!");
@@ -1305,15 +1483,17 @@ body.shared-view .shared-cta {
   function getShareContent() {
     const ev = els.evName.value.trim() || "모임 정산";
     const bank = els.bank.value;
-    const acct = els.acct.value.trim() || "계좌번호 입력 전";
+    const acctRaw = els.acct.value.trim();
+    const acct = acctRaw || "계좌번호 입력 전";
+    const acctLine = formatAccountLine(bank, acctRaw);
     const amtStr = fmt(calcPer());
     const msg = els.cardMsg.value.trim();
     const title = `${ev} · 각 ${amtStr}`;
-    const text = `${msg}\n\n${bank} ${acct}`;
+    const text = `${msg}\n\n${acctLine}`;
     const shortMsg = msg.replace(/\s*\n\s*/g, " ");
     const trimmedMsg = shortMsg.length > 18 ? "눌러서 전체 멘트·영수증 보기" : shortMsg;
-    const desc = `${bank} ${acct}\n${trimmedMsg}`;
-    return { ev, bank, acct, amtStr, msg, title, text, desc };
+    const desc = `${acctLine}\n${trimmedMsg}`;
+    return { ev, bank, acct, acctLine, amtStr, msg, title, text, desc };
   }
 
   function initKakaoIfReady() {
@@ -1368,8 +1548,97 @@ body.shared-view .shared-cta {
     });
   }
 
+  // ── 인스타·메타 인앱 브라우저 대응 ─────────────────────────────────
+  // 인스타그램(메타) 인앱 WebView는 kakaolink:// 호출을 막는 경우가 많아
+  // 크롬(외부 브라우저)으로 안내하거나 멘트·링크 복사로 대체한다.
+  // 카카오톡 인앱 브라우저에서는 카카오 공유가 정상 동작하므로 경고하지 않는다.
+  const UA = navigator.userAgent || "";
+  const isKakaoTalk = /KAKAOTALK/i.test(UA);
+  const isMetaInApp = /Instagram|FBAN|FBAV|FB_IAB|Barcelona/i.test(UA) && !isKakaoTalk;
+  const isAndroid = /Android/i.test(UA);
+  const isIOS = /iPhone|iPad|iPod/i.test(UA) && !isAndroid;
+
+  function buildChromeIntentUrl() {
+    const hostAndPathAndQuery = location.host + location.pathname + location.search + location.hash;
+    const currentUrl = location.href;
+    return "intent://" + hostAndPathAndQuery +
+      "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" +
+      encodeURIComponent(currentUrl) + ";end";
+  }
+
+  let metaShareContent = null;
+  function closeMetaShareModal() {
+    document.getElementById("igModal").classList.remove("show");
+  }
+
+  (function setupMetaInAppUi() {
+    if (!isMetaInApp) return;
+    const banner = document.getElementById("igBanner");
+    const bannerChrome = document.getElementById("igBannerChromeBtn");
+    const bannerIos = document.getElementById("igBannerIosHint");
+    const bannerClose = document.getElementById("igBannerClose");
+    const igModal = document.getElementById("igModal");
+    const igModalChrome = document.getElementById("igModalChromeBtn");
+    const igModalCopy = document.getElementById("igModalCopyBtn");
+    const igModalRetry = document.getElementById("igModalRetryBtn");
+    const igModalText = document.getElementById("igModalText");
+
+    banner.classList.add("show");
+    if (isAndroid) {
+      bannerChrome.href = buildChromeIntentUrl();
+      bannerChrome.hidden = false;
+      igModalChrome.href = buildChromeIntentUrl();
+      igModalChrome.hidden = false;
+    } else {
+      igModalChrome.hidden = true;
+      igModalCopy.classList.remove("btn-ghost");
+      igModalCopy.classList.add("btn-primary");
+      if (isIOS) {
+        bannerIos.hidden = false;
+        igModalText.textContent = "우측 상단 ⋯에서 외부 브라우저로 열면 카톡 카드를 바로 보낼 수 있어요.\n아니면 멘트와 영수증 링크를 복사해 카톡에 붙여넣어 보내세요.";
+      } else {
+        bannerChrome.hidden = true;
+      }
+    }
+
+    bannerClose.addEventListener("click", () => banner.classList.remove("show"));
+
+    igModalCopy.addEventListener("click", async () => {
+      const c = metaShareContent || getShareContent();
+      const payload = c.text + "\n" + buildShareUrl(c);
+      const ok = await copyToClipboard(payload);
+      if (ok) {
+        closeMetaShareModal();
+        flashToast("복사됐어요! 카톡에 붙여넣어 보내세요");
+      } else {
+        closeMetaShareModal();
+        flashToast("복사가 막혀 있어요. 멘트를 길게 눌러 직접 복사해 주세요.");
+      }
+    });
+
+    // 인스타 버전에 따라 카톡 호출이 통과될 수도 있어 조용히 한 번 더 시도
+    igModalRetry.addEventListener("click", () => {
+      const c = metaShareContent || getShareContent();
+      closeMetaShareModal();
+      try {
+        sendKakaoShare(c);
+      } catch (e) {
+        flashToast("인스타에서는 카톡 카드가 막혔어요. 크롬으로 열어 보내주세요.");
+      }
+    });
+
+    igModal.addEventListener("click", e => { if (e.target === igModal) closeMetaShareModal(); });
+  })();
+
   document.getElementById("shareBtn").addEventListener("click", async () => {
     const c = getShareContent();
+
+    // 0) 인스타그램·메타 인앱 브라우저: 카톡 카드가 막히므로 전용 안내 모달
+    if (isMetaInApp) {
+      metaShareContent = c;
+      document.getElementById("igModal").classList.add("show");
+      return;
+    }
 
     // 1) 카카오 JavaScript 키가 연결된 경우: 실제 카카오톡 피드 카드 전송
     if (canUseKakaoShare()) {
