@@ -1108,6 +1108,8 @@ body.shared-view .shared-cta {
   ["evName","bank","acct","targetName","targetPhone"].forEach(k => {
     els[k].value = getVal(k);
   });
+  // 저장값·공유 링크(?d=, ?a=)에 은행명 등이 섞여 있어도 계좌번호만 남김
+  els.acct.value = normalizeAcctInput(els.acct.value);
   const sharedMsg = isSharedView ? ((packedData && packedData.m !== undefined) ? String(packedData.m) : urlParams.get("m")) : null;
 
   function fmt(n) { return Number(n || 0).toLocaleString("ko-KR") + "원"; }
@@ -1115,6 +1117,21 @@ body.shared-view .shared-cta {
   function fmtAmtInput(n) {
     const digits = String(n == null ? "" : n).replace(/[^\d]/g, "").replace(/^0+(?=\d)/, "");
     return digits === "" ? "" : Number(digits).toLocaleString("ko-KR");
+  }
+  // 계좌번호 입력창: 숫자와 하이픈만 남기고 붙여넣은 은행명·공백 등은 즉시 제거
+  function normalizeAcctInput(v) {
+    return String(v == null ? "" : v).replace(/[^0-9-]/g, "");
+  }
+  function applyAcctInputMask() {
+    const inp = els.acct;
+    const raw = inp.value;
+    const cleaned = normalizeAcctInput(raw);
+    if (cleaned === raw) return;
+    let pos = raw.length;
+    try { if (document.activeElement === inp && inp.selectionStart != null) pos = inp.selectionStart; } catch (e) {}
+    const before = normalizeAcctInput(raw.slice(0, pos)).length;
+    inp.value = cleaned;
+    try { inp.setSelectionRange(before, before); } catch (e) {}
   }
   // 계좌 표시 문자열: 계좌란에 은행명이 이미 들어 있으면 은행명을 두 번 붙이지 않음
   function formatAccountLine(bank, acct) {
@@ -1376,8 +1393,8 @@ body.shared-view .shared-cta {
   });
 
   ["evName","bank","acct","targetName","targetPhone"].forEach(k => {
-    els[k].addEventListener("input", () => { setVal(k, els[k].value); render(); });
-    els[k].addEventListener("change", () => { setVal(k, els[k].value); render(); });
+    els[k].addEventListener("input", () => { if (k === "acct") applyAcctInputMask(); setVal(k, els[k].value); render(); });
+    els[k].addEventListener("change", () => { if (k === "acct") applyAcctInputMask(); setVal(k, els[k].value); render(); });
   });
   document.getElementById("stageRow").addEventListener("click", e => {
     const b = e.target.closest("[data-stage]"); if (!b) return;
