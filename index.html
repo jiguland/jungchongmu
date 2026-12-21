@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<meta name="supported-color-schemes" content="light">
 <title>정총무 | 말하기 민망한 N빵, 대신 톡해요</title>
 <meta name="description" content="영수증 N빵 계산부터 1·2·3차 카톡 멘트, 계좌 카드 공유까지 한 번에">
 <meta name="theme-color" content="#FAF1DA">
@@ -38,6 +40,7 @@
   Chosen: Hybrid of #2 (calm segmented 2-tab layout, generous whitespace, sleek iOS toggle) + #3 (warm cream desk #FAF1DA, serrated thermal receipt card #FFFDF7, espresso ink #2B2118, honey-yellow stamp #FFE169, custom proofreading caret logo 정ᵛ총무 with 산 above it).
 */
 :root {
+  color-scheme: only light;
   --bg: #FAF1DA;
   --paper: #FFFDF7;
   --soft: #F5EFE0;
@@ -51,25 +54,13 @@
   --danger-bg: #FDECEB;
   --shadow: 0 14px 34px rgba(58,44,34,.10);
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #181614;
-    --paper: #24211E;
-    --soft: #2E2A26;
-    --ink: #F7F1E4;
-    --muted: #AEA293;
-    --seg-bg: #2E2A26;
-    --line: #3C3630;
-    --danger-bg: #3D2220;
-    --shadow: 0 16px 36px rgba(0,0,0,.38);
-  }
-}
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body {
   margin: 0;
   padding: 0;
   background: var(--bg);
   color: var(--ink);
+  color-scheme: only light;
   font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
   line-height: 1.45;
   overflow-x: hidden;
@@ -93,14 +84,6 @@ body {
   height: 54px;
   width: auto;
   display: block;
-}
-@media (prefers-color-scheme: dark) {
-  .logo-img {
-    background: #FAF1DA;
-    padding: 5px 10px;
-    border-radius: 14px;
-    height: 58px;
-  }
 }
 .top-pill {
   font-size: 12px;
@@ -164,6 +147,7 @@ body {
 }
 .receipt {
   background: var(--paper);
+  color: #2B2118;
   padding: 20px 22px 18px;
   text-align: center;
 }
@@ -250,6 +234,13 @@ body {
 }
 .msg-box:focus {
   box-shadow: 0 0 0 2px var(--ink);
+}
+#cardMsg {
+  color: #2B2118;
+}
+#cardMsg::placeholder {
+  color: #9A8B7A;
+  opacity: 1;
 }
 .msg-meta {
   display: flex;
@@ -447,12 +438,16 @@ input, select {
   border: 0;
   border-radius: 14px;
   background: var(--soft);
-  color: var(--ink);
+  color: #2B2118;
   font-family: inherit;
   font-size: 15px;
   font-weight: 700;
   padding: 12px 14px;
   outline: none;
+}
+input::placeholder, select::placeholder, textarea::placeholder {
+  color: #9A8B7A;
+  opacity: 1;
 }
 input:focus, select:focus {
   box-shadow: 0 0 0 2px var(--ink);
@@ -564,6 +559,7 @@ body.shared-view .shared-cta {
 .item-editor { display: flex; flex-direction: column; gap: 8px; }
 .item-card {
   background: var(--soft);
+  color: #2B2118;
   border: 1px solid #E7DCC2;
   border-radius: 12px;
   padding: 10px;
@@ -572,7 +568,7 @@ body.shared-view .shared-cta {
   gap: 7px;
 }
 .item-card-top { display: flex; gap: 6px; align-items: center; }
-.item-card-top input { flex: 1; background: #fff; padding: 9px 10px; font-size: 13.5px; }
+.item-card-top input { flex: 1; background: #FFFFFF; color: #2B2118; padding: 9px 10px; font-size: 13.5px; }
 .item-del {
   flex-shrink: 0;
   width: 34px;
@@ -587,7 +583,8 @@ body.shared-view .shared-cta {
 }
 .item-card-nums { display: grid; grid-template-columns: 1.4fr .8fr; gap: 6px; }
 .item-card-nums label { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 3px; }
-.item-card-nums input { width: 100%; background: #fff; padding: 8px 10px; font-size: 13.5px; }
+.item-card-nums input { width: 100%; background: #FFFFFF; color: #2B2118; padding: 8px 10px; font-size: 13.5px; }
+.item-card input::placeholder { color: #9A8B7A; opacity: 1; }
 .add-item-btn {
   margin-top: 8px;
   width: 100%;
@@ -653,9 +650,6 @@ body.shared-view .shared-cta {
 }
 @media (max-width: 380px) {
   .aff-card { padding-left: 4px; padding-right: 4px; }
-}
-@media (prefers-color-scheme: dark) {
-  .aff-card { border-color: var(--line); }
 }
 
 /* ── 인스타·메타 인앱 브라우저 안내 배너 (기본 숨김 · 해당 UA에서만 표시) ── */
