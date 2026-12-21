@@ -514,6 +514,43 @@ input:focus, select:focus {
   min-height: 20px;
   margin-top: 6px;
 }
+/* ── 공유받은 사람 전용: 고정 영수증 뷰 ── */
+.shared-cta { display: none; }
+body.shared-view .tabs,
+body.shared-view .msg-meta,
+body.shared-view #stageRow,
+body.shared-view #toneRow,
+body.shared-view .card-clean,
+body.shared-view #shareBtn,
+body.shared-view .sub-caption { display: none !important; }
+body.shared-view #cardMsg {
+  pointer-events: none;
+  cursor: default;
+  border-color: transparent;
+  background: var(--soft);
+  box-shadow: none;
+}
+body.shared-view .shared-cta {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+}
+.btn-secondary {
+  display: block;
+  width: 100%;
+  text-align: center;
+  text-decoration: none;
+  padding: 13px 16px;
+  border-radius: 14px;
+  border: 1.5px solid #E5D9BE;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.btn-secondary:active { transform: scale(.99); }
 </style>
 </head>
 <body>
@@ -608,6 +645,10 @@ input:focus, select:focus {
 
     <button class="btn-primary" id="shareBtn" type="button">카톡으로 영수증 카드 보내기</button>
     <div class="sub-caption">※ 정총무 무료 버전 (D+3 자동 알림톡은 준비 중)</div>
+    <div class="shared-cta">
+      <button class="btn-primary" id="sharedCopyBtn" type="button">계좌번호 복사하기</button>
+      <a class="btn-secondary" id="makeMineBtn" href="./?tab=edit">나도 정산 카드 만들기 →</a>
+    </div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </section>
 
@@ -1047,8 +1088,7 @@ input:focus, select:focus {
         link: { mobileWebUrl: billUrl, webUrl: billUrl }
       },
       buttons: [
-        { title: "영수증·계좌 확인", link: { mobileWebUrl: billUrl, webUrl: billUrl } },
-        { title: "나도 정산하기", link: { mobileWebUrl: homeUrl, webUrl: homeUrl } }
+        { title: "영수증·계좌 확인", link: { mobileWebUrl: billUrl, webUrl: billUrl } }
       ]
     });
   }
@@ -1089,7 +1129,20 @@ input:focus, select:focus {
   document.getElementById("closeModalBtn").addEventListener("click", () => modal.classList.remove("show"));
   modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("show"); });
 
+  const sharedCopyBtn = document.getElementById("sharedCopyBtn");
+  if (sharedCopyBtn) {
+    sharedCopyBtn.addEventListener("click", () => {
+      document.getElementById("copyAcctBtn").click();
+    });
+  }
+
   initKakaoIfReady();
+  if (isSharedView) {
+    document.body.classList.add("shared-view");
+    els.cardMsg.readOnly = true;
+    const makeMine = document.getElementById("makeMineBtn");
+    if (makeMine) makeMine.href = currentPageUrl() + "?tab=edit";
+  }
   render();
   if (!isSharedView && urlParams.get("tab") === "edit") {
     showTab("edit");
