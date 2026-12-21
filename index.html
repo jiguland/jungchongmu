@@ -979,7 +979,8 @@ input:focus, select:focus {
     const title = `${ev} · 각 ${amtStr}`;
     const text = `${msg}\n\n${bank} ${acct}`;
     const shortMsg = msg.replace(/\s*\n\s*/g, " ");
-    const desc = `${bank} ${acct}\n${shortMsg}`;
+    const trimmedMsg = shortMsg.length > 18 ? "눌러서 전체 멘트·영수증 보기" : shortMsg;
+    const desc = `${bank} ${acct}\n${trimmedMsg}`;
     return { ev, bank, acct, amtStr, msg, title, text, desc };
   }
 
