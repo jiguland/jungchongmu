@@ -715,13 +715,24 @@ input:focus, select:focus {
     toast: document.getElementById("toast")
   };
 
+  const urlParams = new URLSearchParams(location.search);
+  const isSharedView = urlParams.has("ev") || urlParams.has("a");
+
   function getVal(k) {
+    if (isSharedView) {
+      const map = { evName: "ev", totalAmt: "t", people: "p", round: "r", bank: "b", acct: "a", stage: "s" };
+      const pk = map[k];
+      if (pk && urlParams.get(pk) !== null && urlParams.get(pk) !== "") {
+        return urlParams.get(pk);
+      }
+    }
     try {
       const v = localStorage.getItem("jb_" + k);
       return v !== null ? v : DEFAULTS[k];
     } catch (e) { return DEFAULTS[k]; }
   }
   function setVal(k, v) {
+    if (isSharedView) return;
     try { localStorage.setItem("jb_" + k, String(v)); } catch (e) {}
   }
 
@@ -729,11 +740,12 @@ input:focus, select:focus {
     round: getVal("round"),
     stage: getVal("stage"),
     tone: getVal("tone"),
-    nudgeOn: getVal("nudgeOn")
+    nudgeOn: isSharedView ? "0" : getVal("nudgeOn")
   };
   ["evName","totalAmt","people","bank","acct","targetName","targetPhone"].forEach(k => {
     els[k].value = getVal(k);
   });
+  const sharedMsg = isSharedView ? urlParams.get("m") : null;
 
   function fmt(n) { return Number(n || 0).toLocaleString("ko-KR") + "원"; }
   function calcPer() {
@@ -813,7 +825,11 @@ input:focus, select:focus {
 
     const custom = getCustom();
     const hasCustom = custom !== null;
-    const nextText = hasCustom ? custom : MSGS[state.stage][state.tone](ev, amtStr);
+    const nextText = (sharedMsg && !hasCustom)
+      ? sharedMsg
+      : hasCustom
+        ? custom
+        : MSGS[state.stage][state.tone](ev, amtStr);
     if (document.activeElement !== els.cardMsg || !hasCustom) {
       els.cardMsg.value = nextText;
     }
@@ -977,9 +993,24 @@ input:focus, select:focus {
     }
   }
 
+  function buildShareUrl(c) {
+    const p = new URLSearchParams({
+      ev: c.ev,
+      t: String(Math.max(0, Number(els.totalAmt.value) || 0)),
+      p: String(Math.max(1, Number(els.people.value) || 1)),
+      r: String(state.round),
+      b: c.bank,
+      a: c.acct,
+      s: String(state.stage),
+      m: c.msg
+    });
+    return `${currentPageUrl()}?${p.toString()}`;
+  }
+
   function sendKakaoShare(c) {
     if (!initKakaoIfReady()) throw new Error("Kakao SDK init failed");
-    const url = currentPageUrl();
+    const homeUrl = currentPageUrl();
+    const billUrl = buildShareUrl(c);
     const description = c.desc.length > 100 ? c.desc.slice(0, 99) + "…" : c.desc;
     window.Kakao.Share.sendDefault({
       objectType: "feed",
@@ -989,10 +1020,11 @@ input:focus, select:focus {
         imageUrl: absoluteUrl("./share-card.png"),
         imageWidth: 1200,
         imageHeight: 630,
-        link: { mobileWebUrl: url, webUrl: url }
+        link: { mobileWebUrl: billUrl, webUrl: billUrl }
       },
       buttons: [
-        { title: "정총무로 나도 만들기", link: { mobileWebUrl: url, webUrl: url } }
+        { title: "영수증·계좌 확인", link: { mobileWebUrl: billUrl, webUrl: billUrl } },
+        { title: "나도 정산하기", link: { mobileWebUrl: homeUrl, webUrl: homeUrl } }
       ]
     });
   }
