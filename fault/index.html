@@ -1,0 +1,1231 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>과실비율 판결 영수증 — 우리 싸움 몇 대 몇?</title>
+<meta name="description" content="지각·읽씹·집안일·더치페이… 사건을 접수하면 과실 비율부터 권고 합의금·재발 방지 조항까지 판결 영수증으로 뽑아드려요. 카톡으로 보내고 화해하세요!">
+<meta name="theme-color" content="#FAF1DA">
+
+<!-- 파비콘 · 애플 터치 아이콘 -->
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+
+<!-- Open Graph / 공유 미리보기 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="정총무">
+<meta property="og:title" content="과실비율 판결 영수증 — 우리 싸움 몇 대 몇?">
+<meta property="og:description" content="지각·읽씹·집안일·더치페이… 사건을 접수하면 과실 비율부터 권고 합의금·재발 방지 조항까지 판결 영수증으로 뽑아드려요.">
+<meta property="og:url" content="https://jiguland.github.io/jungchongmu/fault/">
+<meta property="og:image" content="https://jiguland.github.io/jungchongmu/fault/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="과실비율 판결 영수증 — 우리 싸움 몇 대 몇?">
+<meta name="twitter:description" content="지각·읽씹·집안일·더치페이… 사건을 접수하면 과실 비율부터 권고 합의금·재발 방지 조항까지 판결 영수증으로 뽑아드려요.">
+<meta name="twitter:image" content="https://jiguland.github.io/jungchongmu/fault/og.png">
+
+<!-- 웹폰트 Pretendard -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+
+<style>
+:root {
+  --bg: #FAF1DA;
+  --paper: #FFFDF7;
+  --soft: #F5EFE0;
+  --ink: #2B2118;
+  --muted: #7C6E60;
+  --accent: #FFE169;
+  --accent-ink: #2B2118;
+  --seg-bg: #EEE3C6;
+  --line: #E3D9C4;
+  --danger: #D9483B;
+  --danger-bg: #FDECEB;
+  --blue: #2F6DF6;
+  --blue-soft: #E9F0FE;
+  --shadow: 0 14px 34px rgba(58,44,34,.10);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #181614;
+    --paper: #24211E;
+    --soft: #2E2A26;
+    --ink: #F7F1E4;
+    --muted: #AEA293;
+    --seg-bg: #2E2A26;
+    --line: #3C3630;
+    --danger-bg: #3D2220;
+    --blue: #6C9BFF;
+    --shadow: 0 16px 36px rgba(0,0,0,.38);
+  }
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.45;
+  overflow-x: hidden;
+}
+body {
+  padding: 18px 16px calc(38px + env(safe-area-inset-bottom));
+}
+.wrap {
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 4px 2px 14px;
+}
+.brand {
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.brand-badge {
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 12px;
+  font-weight: 800;
+  padding: 5px 10px;
+  border-radius: 999px;
+  letter-spacing: -0.01em;
+}
+.top-pill {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--seg-bg);
+  padding: 6px 11px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--seg-bg);
+  padding: 4px;
+  border-radius: 16px;
+  margin-bottom: 18px;
+}
+.tab {
+  min-height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+.tab.active {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 4px 12px rgba(43,33,24,.08);
+}
+.pane { display: none; }
+.pane.active { display: block; }
+
+.card-clean {
+  background: var(--paper);
+  border-radius: 22px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+  margin-bottom: 14px;
+}
+.field { margin-bottom: 14px; }
+.field:last-child { margin-bottom: 0; }
+.field label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 7px;
+}
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+input, textarea {
+  width: 100%;
+  border: 0;
+  border-radius: 14px;
+  background: var(--soft);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 12px 14px;
+  outline: none;
+}
+input { min-height: 46px; }
+textarea { min-height: 88px; resize: none; line-height: 1.5; }
+input:focus, textarea:focus { box-shadow: 0 0 0 2px var(--ink); }
+input::placeholder, textarea::placeholder { color: var(--muted); opacity: .72; font-weight: 500; }
+
+.chip-row {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 0;
+  scrollbar-width: none;
+}
+.chip-row::-webkit-scrollbar { display: none; }
+.chip {
+  flex: 0 0 auto;
+  min-height: 42px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--soft);
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.chip.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* ── 판결 영수증 ── */
+.receipt-shell {
+  filter: drop-shadow(0 12px 24px rgba(58,44,34,.11));
+  margin-bottom: 14px;
+}
+.zig {
+  height: 12px;
+  width: 100%;
+  background-size: 24px 12px;
+  background-repeat: repeat-x;
+}
+.zig-top {
+  background-image: linear-gradient(135deg, transparent 50%, var(--paper) 50%),
+                    linear-gradient(225deg, transparent 50%, var(--paper) 50%);
+  background-position: 0 0, 12px 0;
+}
+.zig-bottom {
+  background-image: linear-gradient(45deg, transparent 50%, var(--paper) 50%),
+                    linear-gradient(315deg, transparent 50%, var(--paper) 50%);
+  background-position: 0 0, 12px 0;
+}
+.receipt {
+  background: var(--paper);
+  padding: 22px 20px 18px;
+  text-align: center;
+}
+.stamp {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 12px;
+  font-weight: 800;
+  padding: 5px 12px;
+  border-radius: 999px;
+  letter-spacing: 0.01em;
+  margin-bottom: 12px;
+}
+.stamp.s-danger {
+  background: var(--danger);
+  color: #FFFFFF;
+}
+.case-no {
+  font-family: "JetBrains Mono", Pretendard, monospace;
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.case-title {
+  margin: 0 0 12px;
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+}
+.dash {
+  border: 0;
+  border-top: 1.5px dashed var(--line);
+  margin: 14px 0;
+}
+
+/* 과실 비율 */
+.ratio-heads {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+}
+.side { text-align: left; min-width: 0; }
+.side.right { text-align: right; }
+.side-name {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--muted);
+  word-break: keep-all;
+}
+.side-num {
+  font-family: "JetBrains Mono", Pretendard, monospace;
+  font-size: 36px;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+.side-num.a { color: var(--blue); }
+.side-num.b { color: var(--danger); }
+.bar {
+  height: 18px;
+  border-radius: 999px;
+  overflow: hidden;
+  display: flex;
+  background: var(--soft);
+  margin-bottom: 8px;
+}
+.bar-a { background: var(--blue); transition: width .18s ease; }
+.bar-b { background: var(--danger); transition: width .18s ease; }
+.slider-wrap { margin: 6px 0 4px; }
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  min-height: 28px;
+  height: 6px;
+  padding: 0;
+  background: var(--seg-bg);
+  border-radius: 999px;
+}
+input[type="range"]:focus { box-shadow: none; }
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 3px solid var(--paper);
+  box-shadow: 0 2px 8px rgba(43,33,24,.25);
+  cursor: pointer;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 3px solid var(--paper);
+  box-shadow: 0 2px 8px rgba(43,33,24,.25);
+  cursor: pointer;
+}
+.slider-hint { font-size: 11.5px; color: var(--muted); font-weight: 500; margin-bottom: 2px; }
+
+.verdict-box {
+  display: block;
+  width: 100%;
+  min-height: 96px;
+  background: var(--soft);
+  border: 0;
+  border-radius: 16px;
+  padding: 14px 16px;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--ink);
+  text-align: center;
+  resize: none;
+  outline: none;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.verdict-box:focus { box-shadow: 0 0 0 2px var(--ink); }
+.msg-meta {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+.msg-hint { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+.msg-reset {
+  display: none;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-decoration: underline;
+  padding: 2px 4px;
+  cursor: pointer;
+}
+.msg-reset.show { display: inline-block; }
+
+.kv {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 13.5px;
+  margin: 7px 0;
+}
+.kv span:first-child { color: var(--muted); font-weight: 500; flex: 0 0 auto; }
+.kv span:last-child { font-weight: 700; text-align: right; word-break: keep-all; }
+
+.barcode {
+  margin: 14px auto 2px;
+  height: 26px;
+  max-width: 230px;
+  opacity: .85;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--ink) 0px, var(--ink) 2px,
+    transparent 2px, transparent 5px,
+    var(--ink) 5px, var(--ink) 9px,
+    transparent 9px, transparent 12px,
+    var(--ink) 12px, var(--ink) 14px,
+    transparent 14px, transparent 19px,
+    var(--ink) 19px, var(--ink) 20px,
+    transparent 20px, transparent 23px
+  );
+}
+
+/* CTAs */
+.btn-primary {
+  width: 100%;
+  min-height: 56px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--ink);
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 16.5px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 10px 22px rgba(43,33,24,.18);
+  transition: transform .08s ease;
+}
+.btn-primary:active { transform: scale(.985); }
+.btn-sub {
+  margin-top: 9px;
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid #E7DCC2;
+  border-radius: 16px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform .08s ease;
+}
+.btn-sub:active { transform: scale(.99); }
+.sub-caption {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.toast {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  min-height: 20px;
+  margin-top: 8px;
+}
+.foot-note {
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+/* ── 공유받은 사람 전용: 고정 영수증 뷰 ── */
+.shared-cta { display: none; }
+body.shared-view .tabs,
+body.shared-view .slider-wrap,
+body.shared-view .msg-meta,
+body.shared-view #shareBtn,
+body.shared-view #copyBtn,
+body.shared-view .sub-caption,
+body.shared-view #pane-intake,
+body.shared-view .toast { display: none !important; }
+body.shared-view #pane-verdict { display: block !important; }
+body.shared-view #verdictText {
+  pointer-events: none;
+  cursor: default;
+  box-shadow: none;
+}
+body.shared-view .shared-cta {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 0;
+}
+body.shared-view .shared-cta .btn-sub { margin-top: 0; }
+
+/* ── 또또사심 오늘의 추천템 (쿠팡 파트너스 · 하단 푸터) ── */
+.aff-card {
+  background: var(--paper);
+  border: 1px solid #E7DCC2;
+  border-radius: 16px;
+  padding: 12px 12px 10px;
+  margin: 0 0 16px;
+  text-align: left;
+  box-shadow: 0 4px 14px rgba(43,33,24,.05);
+}
+.aff-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin-bottom: 9px;
+  padding: 0 2px;
+}
+.aff-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+.aff-shuffle {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.aff-shuffle:active { opacity: .65; }
+.aff-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+}
+.aff-badge {
+  flex: 0 0 auto;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  line-height: 1.2;
+}
+.aff-more {
+  flex: 0 0 auto;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+.aff-list { display: flex; flex-direction: column; gap: 6px; }
+.aff-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--soft);
+  border-radius: 12px;
+  padding: 9px 11px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+  word-break: keep-all;
+}
+.aff-row:active { opacity: .72; }
+.aff-num {
+  flex: 0 0 auto;
+  font-family: "JetBrains Mono", Pretendard, monospace;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--muted);
+  background: var(--paper);
+  border-radius: 999px;
+  padding: 2px 7px;
+  line-height: 1.35;
+}
+.aff-num:empty { display: none; }
+.aff-name { flex: 1 1 auto; min-width: 0; }
+.aff-go { flex: 0 0 auto; color: var(--muted); font-weight: 800; }
+.aff-disclosure {
+  margin: 9px 2px 0;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--muted);
+  font-weight: 500;
+  text-align: left;
+}
+@media (prefers-color-scheme: dark) {
+  .aff-card, .btn-sub { border-color: var(--line); }
+}
+
+/* ── 푸터 ── */
+.foot {
+  text-align: center;
+  margin-top: 22px;
+}
+.foot-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.foot-links a {
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.foot-sep { color: var(--muted); opacity: .6; }
+.foot-copy {
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="header">
+    <div class="brand">과실비율<span class="brand-badge">판결 영수증</span></div>
+    <div class="top-pill" id="topPill">무료 · 재미용</div>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-tab="verdict" type="button">판결 영수증</button>
+    <button class="tab" data-tab="intake" type="button">사건 접수</button>
+  </div>
+
+  <!-- TAB 1: VERDICT RECEIPT -->
+  <section class="pane active" id="pane-verdict">
+    <div class="receipt-shell">
+      <div class="zig zig-top"></div>
+      <div class="receipt">
+        <div class="stamp" id="stampText">과실 확정 · 화해 권고</div>
+        <div class="case-no" id="caseNo">CASE #2026-1221 · 연인 분쟁팀</div>
+        <h1 class="case-title" id="caseTitle">주말 약속 40분 지각 건</h1>
+
+        <hr class="dash">
+
+        <div class="ratio-heads">
+          <div class="side">
+            <div class="side-name" id="nameALabel">나</div>
+            <div class="side-num a" id="pctA">20</div>
+          </div>
+          <div style="font-size:16px;font-weight:900;color:var(--muted);padding-bottom:8px">:</div>
+          <div class="side right">
+            <div class="side-name" id="nameBLabel">상대</div>
+            <div class="side-num b" id="pctB">80</div>
+          </div>
+        </div>
+        <div class="bar" aria-hidden="true">
+          <div class="bar-a" id="barA" style="width:20%"></div>
+          <div class="bar-b" id="barB" style="width:80%"></div>
+        </div>
+        <div class="slider-wrap">
+          <input id="ratioSlider" type="range" min="0" max="100" step="10" value="20" aria-label="과실 비율 조절">
+          <div class="slider-hint">슬라이더를 움직여 비율을 직접 조정할 수 있어요</div>
+        </div>
+
+        <hr class="dash">
+
+        <textarea class="verdict-box" id="verdictText" aria-label="판결문 직접 수정"></textarea>
+        <div class="msg-meta">
+          <span class="msg-hint" id="verdictHint">판결문 눌러서 직접 수정 가능</span>
+          <button class="msg-reset" id="resetVerdictBtn" type="button">자동 판결문으로 되돌리기</button>
+        </div>
+
+        <hr class="dash">
+
+        <div class="kv"><span>과실 중한 측</span><span id="kvHeavy">상대 (80%)</span></div>
+        <div class="kv"><span>권고 합의금</span><span id="kvFine">아메리카노 2잔 + 진심 사과</span></div>
+        <div class="kv"><span>재발 방지 조항</span><span id="kvClause">지각 예상 시 20분 전 예고</span></div>
+
+        <div class="barcode" aria-hidden="true"></div>
+      </div>
+      <div class="zig zig-bottom"></div>
+    </div>
+
+    <button class="btn-primary" id="shareBtn" type="button">카톡으로 판결 영수증 보내기</button>
+    <div class="sub-caption">받는 사람은 편집 버튼 없이 완성된 영수증만 보게 돼요</div>
+    <button class="btn-sub" id="copyBtn" type="button">판결문 텍스트 복사하기</button>
+    <div class="shared-cta">
+      <a class="btn-sub" id="makeMineBtn" href="./">나도 내 사건 판결 받아보기</a>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="foot-note">※ 재미로 보는 판결 영수증 · 실제 법적 효력은 없습니다</div>
+  </section>
+
+  <!-- TAB 2: INTAKE -->
+  <section class="pane" id="pane-intake">
+    <div class="card-clean">
+      <div class="field">
+        <label>빠른 예시 불러오기</label>
+        <div class="chip-row" id="presetRow">
+          <button class="chip" data-preset="late" type="button">약속 지각</button>
+          <button class="chip" data-preset="read" type="button">읽씹·답장</button>
+          <button class="chip" data-preset="chore" type="button">집안일</button>
+          <button class="chip" data-preset="money" type="button">더치페이·선물</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>관계</label>
+        <div class="chip-row" id="relRow">
+          <button class="chip" data-rel="연인" type="button">연인</button>
+          <button class="chip" data-rel="친구" type="button">친구</button>
+          <button class="chip" data-rel="부부·동거" type="button">부부·동거</button>
+          <button class="chip" data-rel="가족" type="button">가족</button>
+          <button class="chip" data-rel="직장" type="button">직장</button>
+        </div>
+      </div>
+      <div class="row2 field">
+        <div>
+          <label for="nameA">나 (A)</label>
+          <input id="nameA" type="text" placeholder="예: 나" autocomplete="off">
+        </div>
+        <div>
+          <label for="nameB">상대 (B)</label>
+          <input id="nameB" type="text" placeholder="예: 상대" autocomplete="off">
+        </div>
+      </div>
+      <div class="field">
+        <label for="titleInput">사건 제목</label>
+        <input id="titleInput" type="text" placeholder="예: 주말 약속 40분 지각 건" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="storyInput">무슨 일이 있었나요?</label>
+        <textarea id="storyInput" placeholder="예: 미리 연락 없이 40분 늦었는데, 내가 표정 굳으니까 왜 화내냐고 서운해함"></textarea>
+      </div>
+    </div>
+    <button class="btn-primary" id="judgeBtn" type="button">과실 판결 영수증 발급하기</button>
+  </section>
+
+  <footer class="foot">
+    <section class="aff-card" aria-label="또또사심 오늘의 추천템">
+      <div class="aff-head">
+        <div class="aff-title"><span class="aff-badge">추천</span>또또사심 오늘의 추천템</div>
+        <div class="aff-actions">
+          <button class="aff-shuffle" id="affShuffleBtn" type="button">다른 템 보기 ↻</button>
+          <a class="aff-more" href="https://link.inpock.co.kr/ddoddosasim" target="_blank" rel="noopener noreferrer sponsored">전체 6개 보기 →</a>
+        </div>
+      </div>
+      <div class="aff-list" id="affList"></div>
+      <p class="aff-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    </section>
+    <div class="foot-links">
+      <a href="../">정총무도 써보기 →</a>
+      <span class="foot-sep" aria-hidden="true">·</span>
+      <a href="../privacy.html">개인정보처리방침</a>
+    </div>
+    <div class="foot-copy">과실비율 판결 영수증 · 재미로 보는 서비스</div>
+  </footer>
+</div>
+
+<!-- 카카오톡 공유 SDK -->
+<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.8.3/kakao.min.js" crossorigin="anonymous"></script>
+<script>
+(function() {
+  // ── 카카오톡 공유 설정 (정총무와 동일한 JavaScript 키) ──────────────
+  const KAKAO_JS_KEY = "9a2d9bdc76e230a2d868c54d8b20063d";
+  const OG_IMAGE_PATH = "./og.png";
+  // ────────────────────────────────────────────────────────────────
+
+  const PRESETS = {
+    late: { rel: "연인", title: "주말 약속 40분 지각 건", story: "미리 연락 없이 40분 늦었는데 내가 표정 굳으니까 왜 화내냐고 서운해함", a: 20, fine: "아메리카노 2잔 + 진심 사과", clause: "지각 예상 시 20분 전 예고" },
+    read: { rel: "연인", title: "읽씹 6시간 방치 건", story: "중요한 약속 시간 물었는데 6시간 동안 읽씹하고 밤에 '아 맞다'라고 답장 옴", a: 10, fine: "디저트 1개 + 1분 해명", clause: "바쁘면 '이따 봐' 3글자라도 전송" },
+    chore: { rel: "부부·동거", title: "설거지·쓰레기 눈치게임 건", story: "분명 어제 내가 다 치웠는데 오늘 또 '이따 할게' 하고 잠들어 버림", a: 20, fine: "이번 주 분리수거 전담 2회", clause: "미룰 땐 정확한 시간 못 박기" },
+    money: { rel: "친구", title: "기념일·더치페이 눈치 건", story: "매번 내가 먼저 결제하는데 정산 얘기를 먼저 꺼낸 사람을 쪼잔하게 봄", a: 10, fine: "정산금 즉시 입금 + 밥 1끼", clause: "앞으로는 정총무로 바로 N빵" }
+  };
+
+  function todayCaseNo() {
+    const d = new Date();
+    return "CASE #" + d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
+  }
+  const TODAY_CASE_NO = todayCaseNo();
+
+  const DEFAULTS = {
+    rel: "연인",
+    nameA: "나",
+    nameB: "상대",
+    title: "주말 약속 40분 지각 건",
+    story: "미리 연락 없이 40분 늦었는데 내가 표정 굳으니까 왜 화내냐고 서운해함",
+    a: "20",
+    fine: "아메리카노 2잔 + 진심 사과",
+    clause: "지각 예상 시 20분 전 예고",
+    customVerdict: ""
+  };
+
+  // 순수 ASCII base64url 인코딩/디코딩 (?d= 공유 링크)
+  function encodeShareData(obj) {
+    try {
+      const bytes = new TextEncoder().encode(JSON.stringify(obj));
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+    } catch (e) { return ""; }
+  }
+  function decodeShareData(str) {
+    try {
+      const b64 = str.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((str.length + 3) % 4);
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return JSON.parse(new TextDecoder().decode(bytes));
+    } catch (e) { return null; }
+  }
+
+  const urlParams = new URLSearchParams(location.search);
+  const packed = urlParams.has("d") ? decodeShareData(urlParams.get("d")) : null;
+  const isSharedView = !!packed;
+  const SHARE_MAP = { rel: "r", nameA: "na", nameB: "nb", title: "t", a: "a", fine: "f", clause: "c", customVerdict: "v" };
+
+  function currentCaseNo() {
+    if (isSharedView && packed && packed.n) return String(packed.n);
+    return TODAY_CASE_NO;
+  }
+
+  function gv(k) {
+    if (isSharedView) {
+      const pk = SHARE_MAP[k];
+      if (packed && pk && packed[pk] !== undefined && packed[pk] !== null) return String(packed[pk]);
+      return DEFAULTS[k];
+    }
+    try { const v = localStorage.getItem("fr_" + k); return v !== null ? v : DEFAULTS[k]; } catch (e) { return DEFAULTS[k]; }
+  }
+  function sv(k, v) {
+    if (isSharedView) return;
+    try { localStorage.setItem("fr_" + k, String(v)); } catch (e) {}
+  }
+
+  const els = {
+    nameA: document.getElementById("nameA"),
+    nameB: document.getElementById("nameB"),
+    titleInput: document.getElementById("titleInput"),
+    storyInput: document.getElementById("storyInput"),
+    ratioSlider: document.getElementById("ratioSlider"),
+    stampText: document.getElementById("stampText"),
+    caseNo: document.getElementById("caseNo"),
+    caseTitle: document.getElementById("caseTitle"),
+    nameALabel: document.getElementById("nameALabel"),
+    nameBLabel: document.getElementById("nameBLabel"),
+    pctA: document.getElementById("pctA"),
+    pctB: document.getElementById("pctB"),
+    barA: document.getElementById("barA"),
+    barB: document.getElementById("barB"),
+    verdictText: document.getElementById("verdictText"),
+    verdictHint: document.getElementById("verdictHint"),
+    resetVerdictBtn: document.getElementById("resetVerdictBtn"),
+    kvHeavy: document.getElementById("kvHeavy"),
+    kvFine: document.getElementById("kvFine"),
+    kvClause: document.getElementById("kvClause"),
+    toast: document.getElementById("toast"),
+    topPill: document.getElementById("topPill")
+  };
+
+  const st = {
+    rel: gv("rel"),
+    a: Number(gv("a")),
+    fine: gv("fine"),
+    clause: gv("clause"),
+    customVerdict: gv("customVerdict")
+  };
+  if (!Number.isFinite(st.a)) st.a = 20;
+  st.a = Math.max(0, Math.min(100, Math.round(st.a)));
+
+  els.nameA.value = gv("nameA");
+  els.nameB.value = gv("nameB");
+  els.titleInput.value = gv("title");
+  els.storyInput.value = gv("story");
+  els.ratioSlider.value = st.a;
+
+  function showTab(name) {
+    document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.tab === name));
+    document.getElementById("pane-verdict").classList.toggle("active", name === "verdict");
+    document.getElementById("pane-intake").classList.toggle("active", name === "intake");
+  }
+  document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => showTab(t.dataset.tab)));
+
+  function buildVerdict(na, nb, a, b) {
+    if (a === b) return `쌍방 과실 ${a}:${b} 판정!\n둘 다 한 발씩 양보하고 오늘 안에 맛있는 거 먹으며 화해하는 걸로 종결합니다.`;
+    if (b > a) return `${nb}님 과실 ${b}% 우세 판정.\n${na}님도 말투를 조금만 부드럽게 다듬어 주면(과실 ${a}%) 재발 없이 깔끔하게 마무리됩니다!`;
+    return `${na}님 과실 ${a}% 우세 판정.\n지금 바로 먼저 인정하고 ${nb}님 마음부터 풀어 주시는 쪽이 가장 빠른 화해 루트입니다!`;
+  }
+
+  function render() {
+    const na = els.nameA.value.trim() || "나";
+    const nb = els.nameB.value.trim() || "상대";
+    const title = els.titleInput.value.trim() || "일상 분쟁 건";
+    const a = st.a;
+    const b = 100 - a;
+
+    els.caseNo.textContent = `${currentCaseNo()} · ${st.rel} 분쟁팀`;
+    els.caseTitle.textContent = title;
+    els.nameALabel.textContent = na;
+    els.nameBLabel.textContent = nb;
+    els.pctA.textContent = a;
+    els.pctB.textContent = b;
+    els.barA.style.width = `${a}%`;
+    els.barB.style.width = `${b}%`;
+
+    const heavy = a === b ? `쌍방 (${a}:${b})` : b > a ? `${nb} (${b}%)` : `${na} (${a}%)`;
+    const heavyStamp = a !== b && (a >= 80 || b >= 80);
+    els.stampText.textContent = a === b ? "쌍방 과실 · 화해 권고" : heavyStamp ? "중과실 확정" : "과실 확정 · 화해 권고";
+    els.stampText.classList.toggle("s-danger", heavyStamp);
+    els.kvHeavy.textContent = heavy;
+    els.kvFine.textContent = st.fine;
+    els.kvClause.textContent = st.clause;
+
+    const hasCustom = Boolean(st.customVerdict);
+    if (document.activeElement !== els.verdictText || !hasCustom) {
+      els.verdictText.value = hasCustom ? st.customVerdict : buildVerdict(na, nb, a, b);
+    }
+    if (els.verdictHint) {
+      els.verdictHint.textContent = isSharedView ? "공유받은 판결 영수증" : hasCustom ? "직접 수정한 판결문 · 자동 저장됨" : "판결문 눌러서 직접 수정 가능";
+    }
+    els.resetVerdictBtn.classList.toggle("show", hasCustom && !isSharedView);
+    document.querySelectorAll("[data-rel]").forEach(btn => btn.classList.toggle("active", btn.dataset.rel === st.rel));
+  }
+
+  function autoScore(story) {
+    const s = story || "";
+    if (/지각|늦|읽씹|안 보|무시|잠들/.test(s)) return { a: 20, fine: "아메리카노 2잔 + 진심 사과", clause: "상황 변동 시 20분 전 미리 연락" };
+    if (/욕|소리|폭언|던졌/.test(s)) return { a: 30, fine: "감정 사과 + 하루 자유시간", clause: "화날 땐 10분 타임아웃 후 대화" };
+    if (/돈|정산|더치/.test(s)) return { a: 10, fine: "즉시 입금 + 다음 커피 쏘기", clause: "앞으로 N빵은 정총무로 즉시 정리" };
+    return { a: 40, fine: "좋아하는 간식 1개 교환", clause: "서운한 점은 쌓지 말고 당일 말하기" };
+  }
+
+  els.ratioSlider.addEventListener("input", () => {
+    st.a = Number(els.ratioSlider.value);
+    sv("a", st.a);
+    render();
+  });
+  els.verdictText.addEventListener("input", () => {
+    if (isSharedView) return;
+    st.customVerdict = els.verdictText.value;
+    sv("customVerdict", st.customVerdict);
+    els.resetVerdictBtn.classList.add("show");
+    if (els.verdictHint) els.verdictHint.textContent = "직접 수정한 판결문 · 자동 저장됨";
+  });
+  els.resetVerdictBtn.addEventListener("click", () => {
+    st.customVerdict = "";
+    sv("customVerdict", "");
+    render();
+  });
+  document.getElementById("relRow").addEventListener("click", e => {
+    const b = e.target.closest("[data-rel]"); if (!b) return;
+    st.rel = b.dataset.rel; sv("rel", st.rel); render();
+  });
+  document.getElementById("presetRow").addEventListener("click", e => {
+    const b = e.target.closest("[data-preset]"); if (!b) return;
+    const p = PRESETS[b.dataset.preset];
+    st.rel = p.rel; st.a = p.a; st.fine = p.fine; st.clause = p.clause; st.customVerdict = "";
+    els.titleInput.value = p.title;
+    els.storyInput.value = p.story;
+    els.ratioSlider.value = p.a;
+    sv("rel", p.rel); sv("a", p.a); sv("fine", p.fine); sv("clause", p.clause);
+    sv("title", p.title); sv("story", p.story); sv("customVerdict", "");
+    render();
+  });
+  ["nameA", "nameB", "titleInput", "storyInput"].forEach(k => {
+    els[k].addEventListener("input", () => {
+      sv(k === "titleInput" ? "title" : k === "storyInput" ? "story" : k, els[k].value);
+      render();
+    });
+  });
+
+  document.getElementById("judgeBtn").addEventListener("click", () => {
+    const sc = autoScore(els.storyInput.value);
+    st.a = sc.a; st.fine = sc.fine; st.clause = sc.clause; st.customVerdict = "";
+    els.ratioSlider.value = sc.a;
+    sv("a", sc.a); sv("fine", sc.fine); sv("clause", sc.clause); sv("customVerdict", "");
+    render();
+    showTab("verdict");
+  });
+
+  // ── 공통 유틸: 토스트 · 클립보드 ───────────────────────────────────
+  let toastTimer = null;
+  function flashToast(text, ms) {
+    els.toast.textContent = text;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { els.toast.textContent = ""; }, ms || 2600);
+  }
+  async function copyToClipboard(text) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (e) {}
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  function currentPageUrl() {
+    return location.origin + location.pathname;
+  }
+  function absoluteUrl(path) {
+    try { return new URL(path, location.href).href; } catch (e) { return path; }
+  }
+
+  function receiptData() {
+    const na = els.nameA.value.trim() || "나";
+    const nb = els.nameB.value.trim() || "상대";
+    const title = els.titleInput.value.trim() || "일상 분쟁 건";
+    const a = st.a;
+    const b = 100 - a;
+    const verdict = els.verdictText.value.trim();
+    return { na, nb, title, a, b, verdict };
+  }
+
+  function buildReceiptText() {
+    const d = receiptData();
+    return [
+      "과실비율 판결 영수증",
+      `${currentCaseNo()} · ${st.rel} 분쟁팀`,
+      `「${d.title}」`,
+      "",
+      `${d.na} ${d.a} : ${d.b} ${d.nb}`,
+      d.verdict,
+      "",
+      `과실 중한 측: ${els.kvHeavy.textContent}`,
+      `권고 합의금: ${st.fine}`,
+      `재발 방지 조항: ${st.clause}`,
+      "",
+      "※ 재미로 보는 판결 영수증 · 실제 법적 효력은 없습니다",
+      currentPageUrl()
+    ].join("\n");
+  }
+
+  function buildShareUrl() {
+    const d = receiptData();
+    const code = encodeShareData({
+      r: st.rel,
+      na: d.na,
+      nb: d.nb,
+      t: d.title,
+      a: d.a,
+      f: st.fine,
+      c: st.clause,
+      v: st.customVerdict || "",
+      n: currentCaseNo()
+    });
+    return code ? `${currentPageUrl()}?d=${code}` : currentPageUrl();
+  }
+
+  function shareTitle() {
+    const d = receiptData();
+    return `과실비율 판결 영수증 · ${d.na} ${d.a} : ${d.b} ${d.nb}`;
+  }
+  function shareDescription() {
+    const d = receiptData();
+    const firstLine = d.verdict.split("\n")[0] || "";
+    const src = `${d.title} — ${firstLine}`.replace(/\s+/g, " ").trim();
+    return src.length > 100 ? src.slice(0, 99) + "…" : src;
+  }
+
+  // ── 카카오톡 공유 ──────────────────────────────────────────────────
+  function hasKakaoSdk() {
+    return typeof window.Kakao !== "undefined" &&
+           typeof window.Kakao.init === "function" &&
+           typeof window.Kakao.isInitialized === "function";
+  }
+  function canUseKakaoShare() {
+    return KAKAO_JS_KEY.trim().length > 0 &&
+           /^https?:$/.test(location.protocol) &&
+           hasKakaoSdk();
+  }
+  function isKakaoReady() {
+    return hasKakaoSdk() && window.Kakao.isInitialized() &&
+           window.Kakao.Share &&
+           typeof window.Kakao.Share.sendDefault === "function";
+  }
+  function initKakaoIfReady() {
+    if (!canUseKakaoShare()) return false;
+    try {
+      if (!window.Kakao.isInitialized()) window.Kakao.init(KAKAO_JS_KEY);
+      return isKakaoReady();
+    } catch (e) {
+      return false;
+    }
+  }
+  function sendKakaoShare() {
+    if (!initKakaoIfReady()) throw new Error("Kakao SDK init failed");
+    const url = buildShareUrl();
+    window.Kakao.Share.sendDefault({
+      objectType: "feed",
+      content: {
+        title: shareTitle(),
+        description: shareDescription(),
+        imageUrl: absoluteUrl(OG_IMAGE_PATH),
+        imageWidth: 1200,
+        imageHeight: 630,
+        link: { mobileWebUrl: url, webUrl: url }
+      },
+      buttons: [
+        { title: "판결 영수증 보기", link: { mobileWebUrl: url, webUrl: url } }
+      ]
+    });
+  }
+
+  document.getElementById("shareBtn").addEventListener("click", async () => {
+    // 1) 카카오 JavaScript 키가 연결된 경우: 카카오톡 피드 카드
+    if (canUseKakaoShare()) {
+      try { sendKakaoShare(); return; } catch (e) { /* 아래 무료 공유로 폴백 */ }
+    }
+    // 2) OS 공유 시트
+    const url = buildShareUrl();
+    const title = shareTitle();
+    const text = buildReceiptText();
+    if (navigator.share) {
+      try { await navigator.share({ title, text, url }); return; }
+      catch (e) { if (e && e.name === "AbortError") return; }
+    }
+    // 3) 공유 시트 미지원 기기: 클립보드 자동 복사
+    const copied = await copyToClipboard(`${text}\n${url}`);
+    if (copied) {
+      flashToast("공유 링크와 판결문을 복사했어요! 카톡에 붙여넣어 보세요.");
+    } else {
+      try {
+        els.verdictText.focus();
+        els.verdictText.select();
+        els.verdictText.setSelectionRange(0, els.verdictText.value.length);
+      } catch (e) {}
+      flashToast("판결문이 선택됐어요! 길게 눌러 복사하세요.");
+    }
+  });
+
+  // ── 판결문 텍스트 복사 ─────────────────────────────────────────────
+  document.getElementById("copyBtn").addEventListener("click", async () => {
+    const text = buildReceiptText();
+    const ok = await copyToClipboard(text);
+    if (ok) {
+      flashToast("판결문을 복사했어요! 카톡·스토리에 붙여넣어 보세요.");
+    } else {
+      try {
+        els.verdictText.focus();
+        els.verdictText.select();
+        els.verdictText.setSelectionRange(0, els.verdictText.value.length);
+      } catch (e) {}
+      flashToast("판결문이 선택됐어요! 길게 눌러 복사하세요.");
+    }
+  });
+
+  // ── 또또사심 오늘의 추천템: 6개 링크 중 3개를 매 로드·클릭마다 랜덤 표시 ──
+  const AFF_ITEMS = [
+    { num: "04", name: "충전식 양손 손난로", url: "https://link.coupang.com/a/jDk8Bdl9xc" },
+    { num: "05", name: "세라믹 리프트업 소파 테이블", url: "https://link.coupang.com/a/jDCRLhG1xk" },
+    { num: "01", name: "무타공 슬라이딩 선반", url: "https://link.coupang.com/a/jDhrARD4yi" },
+    { num: "02", name: "반려동물 방수 미끄럼방지 매트", url: "https://link.coupang.com/a/jDjPDlUb8u" },
+    { num: "03", name: "반려동물 워터리스 버블 클렌져", url: "https://link.coupang.com/a/jDj8cQ2F7k" },
+    { num: "", name: "싱크대 하부 수납 상자", url: "https://link.coupang.com/a/jDfrHxCpxc" }
+  ];
+  let affDeck = [];
+  let affLastKey = "";
+  function shuffleArr(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+    }
+    return arr;
+  }
+  function nextAffItems() {
+    if (affDeck.length < 3) affDeck = shuffleArr(AFF_ITEMS.slice());
+    const pick = affDeck.splice(0, 3);
+    let key = pick.map(x => x.url).sort().join("|");
+    if (key === affLastKey && affDeck.length > 0) {
+      const swap = affDeck.shift();
+      const idx = Math.floor(Math.random() * pick.length);
+      affDeck.push(pick[idx]);
+      pick[idx] = swap;
+      key = pick.map(x => x.url).sort().join("|");
+    }
+    affLastKey = key;
+    return pick;
+  }
+  function renderAff() {
+    const list = document.getElementById("affList");
+    if (!list) return;
+    list.innerHTML = "";
+    nextAffItems().forEach(it => {
+      const a = document.createElement("a");
+      a.className = "aff-row";
+      a.href = it.url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer sponsored";
+      const num = document.createElement("span");
+      num.className = "aff-num";
+      num.textContent = it.num || "";
+      const name = document.createElement("span");
+      name.className = "aff-name";
+      name.textContent = it.name;
+      const go = document.createElement("span");
+      go.className = "aff-go";
+      go.setAttribute("aria-hidden", "true");
+      go.textContent = "→";
+      a.append(num, name, go);
+      list.appendChild(a);
+    });
+  }
+  const affShuffleBtn = document.getElementById("affShuffleBtn");
+  if (affShuffleBtn) affShuffleBtn.addEventListener("click", renderAff);
+  renderAff();
+
+  initKakaoIfReady();
+
+  if (isSharedView) {
+    document.body.classList.add("shared-view");
+    els.verdictText.readOnly = true;
+    els.toast.textContent = "";
+    els.topPill.textContent = "공유받은 영수증";
+    showTab("verdict");
+    const makeMine = document.getElementById("makeMineBtn");
+    if (makeMine) makeMine.href = currentPageUrl();
+  }
+
+  render();
+  window.__faultRatioDebug = { encodeShareData, decodeShareData, buildShareUrl };
+})();
+</script>
+</body>
+</html>
