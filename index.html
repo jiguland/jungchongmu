@@ -960,9 +960,9 @@ input:focus, select:focus {
     const acct = els.acct.value.trim() || "계좌번호 입력 전";
     const amtStr = fmt(calcPer());
     const msg = els.cardMsg.value.trim();
-    const title = `${ev} · 1인당 ${amtStr}`;
-    const text = `${msg}\n${bank} ${acct}`;
-    const desc = `${msg.replace(/\s*\n\s*/g, " ")} · ${bank} ${acct}`;
+    const title = `🧾 ${ev} · ${amtStr}`;
+    const text = `${msg}\n\n${bank} ${acct}`;
+    const desc = `${msg.replace(/\s*\n\s*/g, " ")}\n${bank} ${acct}`;
     return { ev, bank, acct, amtStr, msg, title, text, desc };
   }
 
@@ -1012,7 +1012,7 @@ input:focus, select:focus {
     // 2) 키가 없거나 SDK를 못 불러온 경우: OS 공유 시트로 멘트+계좌 텍스트 공유
     if (navigator.share) {
       try {
-        await navigator.share({ title: c.title, text: c.text });
+        await navigator.share({ text: c.text });
         return;
       } catch (e) {
         if (e && e.name === "AbortError") return; // 사용자가 공유 취소
