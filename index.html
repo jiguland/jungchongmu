@@ -960,9 +960,10 @@ input:focus, select:focus {
     const acct = els.acct.value.trim() || "계좌번호 입력 전";
     const amtStr = fmt(calcPer());
     const msg = els.cardMsg.value.trim();
-    const title = `🧾 ${ev} · ${amtStr}`;
+    const title = `${ev} · 각 ${amtStr}`;
     const text = `${msg}\n\n${bank} ${acct}`;
-    const desc = `${msg.replace(/\s*\n\s*/g, " ")}\n${bank} ${acct}`;
+    const shortMsg = msg.replace(/\s*\n\s*/g, " ");
+    const desc = `${bank} ${acct}\n${shortMsg}`;
     return { ev, bank, acct, amtStr, msg, title, text, desc };
   }
 
@@ -985,7 +986,7 @@ input:focus, select:focus {
       content: {
         title: c.title,
         description: description,
-        imageUrl: absoluteUrl(OG_IMAGE_PATH),
+        imageUrl: absoluteUrl("./share-card.png"),
         imageWidth: 1200,
         imageHeight: 630,
         link: { mobileWebUrl: url, webUrl: url }
