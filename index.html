@@ -9,6 +9,15 @@
 <meta name="description" content="영수증 N빵 계산부터 1·2·3차 카톡 멘트, 계좌 카드 공유까지 한 번에">
 <meta name="theme-color" content="#FAF1DA">
 
+<!-- Google Analytics 4 (방문자·유입 경로·버튼 클릭 통계) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RN7JGZFNMM"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-RN7JGZFNMM');
+</script>
+
 <!-- 파비콘 · 애플 터치 아이콘 -->
 <link rel="icon" type="image/png" href="./favicon.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
@@ -1425,6 +1434,13 @@ body.shared-view .shared-cta {
     modal.classList.add("show");
   }
 
+  // ── GA4 이벤트(집계 호출이 화면 동작을 막지 않도록 안전하게 감싼다) ──
+  function trackEvent(name, params) {
+    try {
+      if (typeof window.gtag === "function") window.gtag("event", name, params || {});
+    } catch (e) {}
+  }
+
   async function copyToClipboard(text) {
     try {
       if (navigator.clipboard && window.isSecureContext) {
@@ -1454,6 +1470,7 @@ body.shared-view .shared-cta {
     const text = acctRaw ? formatAccountLine(els.bank.value, acctRaw) : els.bank.value.trim();
     const ok = await copyToClipboard(text);
     if (ok) {
+      trackEvent("copy_account");
       flashToast("계좌번호가 복사됐어요!");
     } else {
       try {
@@ -1584,6 +1601,7 @@ body.shared-view .shared-cta {
         { title: "자세히 보기", link: { mobileWebUrl: billUrl, webUrl: billUrl } }
       ]
     });
+    trackEvent("share_kakao");
   }
 
   // ── 인스타·메타 인앱 브라우저 대응 ─────────────────────────────────
@@ -1646,6 +1664,7 @@ body.shared-view .shared-cta {
       const payload = buildCopyText(c);
       const ok = await copyToClipboard(payload);
       if (ok) {
+        trackEvent("copy_text", { source: "ig_modal" });
         closeMetaShareModal();
         flashToast("복사됐어요! 카톡에 붙여넣어 보내세요");
       } else {
@@ -1701,6 +1720,7 @@ body.shared-view .shared-cta {
     // 3) 공유 시트 미지원 기기: 클립보드 자동 복사 + 안내
     const copied = await copyToClipboard(c.text);
     if (copied) {
+      trackEvent("copy_text", { source: "share_fallback" });
       openModal("공유할 내용을 복사했어요!", "멘트와 계좌를 클립보드에 담았어요.\n카카오톡 대화창에 그대로 붙여넣어 보내주세요.");
     } else {
       try { els.cardMsg.focus(); els.cardMsg.select(); } catch (e) {}
